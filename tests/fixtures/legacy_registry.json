@@ -1,0 +1,470 @@
+{
+ "telegraf_fail2ban.prom": {
+  "telegraf.local:9128_sweh00_fail2ban_banned_adguardhome": {
+   "category": "None",
+   "device": [
+    [
+     "openmetrics",
+     "telegraf.local:9128_sweh00"
+    ]
+   ],
+   "device_class": null,
+   "disabled_by": "None",
+   "entity_id": "sensor.telegraf_local_9128_sweh00_fail2ban_banned_adguardhome",
+   "state": "0",
+   "state_class": "measurement",
+   "translation_key": "fail2ban_banned",
+   "unit": null
+  },
+  "telegraf.local:9128_sweh00_fail2ban_banned_homeassistant": {
+   "category": "None",
+   "device": [
+    [
+     "openmetrics",
+     "telegraf.local:9128_sweh00"
+    ]
+   ],
+   "device_class": null,
+   "disabled_by": "None",
+   "entity_id": "sensor.telegraf_local_9128_sweh00_fail2ban_banned_homeassistant",
+   "state": "0",
+   "state_class": "measurement",
+   "translation_key": "fail2ban_banned",
+   "unit": null
+  },
+  "telegraf.local:9128_sweh00_fail2ban_banned_postfix-sasl": {
+   "category": "None",
+   "device": [
+    [
+     "openmetrics",
+     "telegraf.local:9128_sweh00"
+    ]
+   ],
+   "device_class": null,
+   "disabled_by": "None",
+   "entity_id": "sensor.telegraf_local_9128_sweh00_fail2ban_banned_postfix_sasl",
+   "state": "2",
+   "state_class": "measurement",
+   "translation_key": "fail2ban_banned",
+   "unit": null
+  },
+  "telegraf.local:9128_sweh00_fail2ban_banned_sshd": {
+   "category": "None",
+   "device": [
+    [
+     "openmetrics",
+     "telegraf.local:9128_sweh00"
+    ]
+   ],
+   "device_class": null,
+   "disabled_by": "None",
+   "entity_id": "sensor.telegraf_local_9128_sweh00_fail2ban_banned_sshd",
+   "state": "5",
+   "state_class": "measurement",
+   "translation_key": "fail2ban_banned",
+   "unit": null
+  },
+  "telegraf.local:9128_sweh00_fail2ban_failed_adguardhome": {
+   "category": "None",
+   "device": [
+    [
+     "openmetrics",
+     "telegraf.local:9128_sweh00"
+    ]
+   ],
+   "device_class": null,
+   "disabled_by": "None",
+   "entity_id": "sensor.telegraf_local_9128_sweh00_fail2ban_failed_adguardhome",
+   "state": "0",
+   "state_class": "measurement",
+   "translation_key": "fail2ban_failed",
+   "unit": null
+  },
+  "telegraf.local:9128_sweh00_fail2ban_failed_homeassistant": {
+   "category": "None",
+   "device": [
+    [
+     "openmetrics",
+     "telegraf.local:9128_sweh00"
+    ]
+   ],
+   "device_class": null,
+   "disabled_by": "None",
+   "entity_id": "sensor.telegraf_local_9128_sweh00_fail2ban_failed_homeassistant",
+   "state": "0",
+   "state_class": "measurement",
+   "translation_key": "fail2ban_failed",
+   "unit": null
+  },
+  "telegraf.local:9128_sweh00_fail2ban_failed_postfix-sasl": {
+   "category": "None",
+   "device": [
+    [
+     "openmetrics",
+     "telegraf.local:9128_sweh00"
+    ]
+   ],
+   "device_class": null,
+   "disabled_by": "None",
+   "entity_id": "sensor.telegraf_local_9128_sweh00_fail2ban_failed_postfix_sasl",
+   "state": "1",
+   "state_class": "measurement",
+   "translation_key": "fail2ban_failed",
+   "unit": null
+  },
+  "telegraf.local:9128_sweh00_fail2ban_failed_sshd": {
+   "category": "None",
+   "device": [
+    [
+     "openmetrics",
+     "telegraf.local:9128_sweh00"
+    ]
+   ],
+   "device_class": null,
+   "disabled_by": "None",
+   "entity_id": "sensor.telegraf_local_9128_sweh00_fail2ban_failed_sshd",
+   "state": "3",
+   "state_class": "measurement",
+   "translation_key": "fail2ban_failed",
+   "unit": null
+  },
+  "telegraf.local:9128_sweh00_fail2ban_total_banned": {
+   "category": "None",
+   "device": [
+    [
+     "openmetrics",
+     "telegraf.local:9128_sweh00"
+    ]
+   ],
+   "device_class": null,
+   "disabled_by": "None",
+   "entity_id": "sensor.telegraf_local_9128_sweh00_fail2ban_total_banned",
+   "state": "7",
+   "state_class": "measurement",
+   "translation_key": "fail2ban_total_banned",
+   "unit": null
+  },
+  "telegraf.local:9128_sweh00_fail2ban_total_failed": {
+   "category": "None",
+   "device": [
+    [
+     "openmetrics",
+     "telegraf.local:9128_sweh00"
+    ]
+   ],
+   "device_class": null,
+   "disabled_by": "None",
+   "entity_id": "sensor.telegraf_local_9128_sweh00_fail2ban_total_failed",
+   "state": "4",
+   "state_class": "measurement",
+   "translation_key": "fail2ban_total_failed",
+   "unit": null
+  }
+ },
+ "telegraf_sweh00.prom": {
+  "telegraf.local:9128_sweh00_cpu_usage_pct": {
+   "category": "None",
+   "device": [
+    [
+     "openmetrics",
+     "telegraf.local:9128_sweh00"
+    ]
+   ],
+   "device_class": null,
+   "disabled_by": "None",
+   "entity_id": "sensor.telegraf_local_9128_sweh00_cpu_usage_pct",
+   "state": "31.7682317683172",
+   "state_class": "measurement",
+   "translation_key": "cpu_usage_pct",
+   "unit": "%"
+  },
+  "telegraf.local:9128_sweh00_disk_usage_bytes_/": {
+   "category": "None",
+   "device": [
+    [
+     "openmetrics",
+     "telegraf.local:9128_sweh00"
+    ]
+   ],
+   "device_class": "data_size",
+   "disabled_by": "None",
+   "entity_id": "sensor.telegraf_local_9128_sweh00_disk_usage_bytes",
+   "state": "4.0",
+   "state_class": "measurement",
+   "translation_key": "disk_usage_bytes",
+   "unit": "GB"
+  },
+  "telegraf.local:9128_sweh00_disk_usage_bytes_/tmp": {
+   "category": "None",
+   "device": [
+    [
+     "openmetrics",
+     "telegraf.local:9128_sweh00"
+    ]
+   ],
+   "device_class": "data_size",
+   "disabled_by": "None",
+   "entity_id": "sensor.telegraf_local_9128_sweh00_disk_usage_bytes_tmp",
+   "state": "0.2",
+   "state_class": "measurement",
+   "translation_key": "disk_usage_bytes",
+   "unit": "GB"
+  },
+  "telegraf.local:9128_sweh00_disk_usage_pct_/": {
+   "category": "None",
+   "device": [
+    [
+     "openmetrics",
+     "telegraf.local:9128_sweh00"
+    ]
+   ],
+   "device_class": null,
+   "disabled_by": "None",
+   "entity_id": "sensor.telegraf_local_9128_sweh00_disk_usage_pct",
+   "state": "43.7600797910119",
+   "state_class": "measurement",
+   "translation_key": "disk_usage_pct",
+   "unit": "%"
+  },
+  "telegraf.local:9128_sweh00_disk_usage_pct_/tmp": {
+   "category": "None",
+   "device": [
+    [
+     "openmetrics",
+     "telegraf.local:9128_sweh00"
+    ]
+   ],
+   "device_class": null,
+   "disabled_by": "None",
+   "entity_id": "sensor.telegraf_local_9128_sweh00_disk_usage_pct_tmp",
+   "state": "2.49130316544848",
+   "state_class": "measurement",
+   "translation_key": "disk_usage_pct",
+   "unit": "%"
+  },
+  "telegraf.local:9128_sweh00_load_average_15m": {
+   "category": "None",
+   "device": [
+    [
+     "openmetrics",
+     "telegraf.local:9128_sweh00"
+    ]
+   ],
+   "device_class": null,
+   "disabled_by": "None",
+   "entity_id": "sensor.telegraf_local_9128_sweh00_load_average_15m",
+   "state": "0.33",
+   "state_class": "measurement",
+   "translation_key": "load_average_15m",
+   "unit": null
+  },
+  "telegraf.local:9128_sweh00_load_average_1m": {
+   "category": "None",
+   "device": [
+    [
+     "openmetrics",
+     "telegraf.local:9128_sweh00"
+    ]
+   ],
+   "device_class": null,
+   "disabled_by": "None",
+   "entity_id": "sensor.telegraf_local_9128_sweh00_load_average_1m",
+   "state": "0.29",
+   "state_class": "measurement",
+   "translation_key": "load_average_1m",
+   "unit": null
+  },
+  "telegraf.local:9128_sweh00_load_average_5m": {
+   "category": "None",
+   "device": [
+    [
+     "openmetrics",
+     "telegraf.local:9128_sweh00"
+    ]
+   ],
+   "device_class": null,
+   "disabled_by": "None",
+   "entity_id": "sensor.telegraf_local_9128_sweh00_load_average_5m",
+   "state": "0.38",
+   "state_class": "measurement",
+   "translation_key": "load_average_5m",
+   "unit": null
+  },
+  "telegraf.local:9128_sweh00_memory_usage_bytes": {
+   "category": "None",
+   "device": [
+    [
+     "openmetrics",
+     "telegraf.local:9128_sweh00"
+    ]
+   ],
+   "device_class": "data_size",
+   "disabled_by": "None",
+   "entity_id": "sensor.telegraf_local_9128_sweh00_memory_usage_bytes",
+   "state": "1542.926336",
+   "state_class": "measurement",
+   "translation_key": "memory_usage_bytes",
+   "unit": "MB"
+  },
+  "telegraf.local:9128_sweh00_memory_usage_pct": {
+   "category": "None",
+   "device": [
+    [
+     "openmetrics",
+     "telegraf.local:9128_sweh00"
+    ]
+   ],
+   "device_class": null,
+   "disabled_by": "None",
+   "entity_id": "sensor.telegraf_local_9128_sweh00_memory_usage_pct",
+   "state": "50.0948859971674",
+   "state_class": "measurement",
+   "translation_key": "memory_usage_pct",
+   "unit": "%"
+  },
+  "telegraf.local:9128_sweh00_network_receive_bytes_ethfe": {
+   "category": "None",
+   "device": [
+    [
+     "openmetrics",
+     "telegraf.local:9128_sweh00"
+    ]
+   ],
+   "device_class": "data_rate",
+   "disabled_by": "None",
+   "entity_id": "sensor.telegraf_local_9128_sweh00_network_receive_bytes_ethfe",
+   "state": "unknown",
+   "state_class": "measurement",
+   "translation_key": "network_receive_bytes",
+   "unit": "kB/s"
+  },
+  "telegraf.local:9128_sweh00_network_receive_bytes_ethsrv": {
+   "category": "None",
+   "device": [
+    [
+     "openmetrics",
+     "telegraf.local:9128_sweh00"
+    ]
+   ],
+   "device_class": "data_rate",
+   "disabled_by": "None",
+   "entity_id": "sensor.telegraf_local_9128_sweh00_network_receive_bytes_ethsrv",
+   "state": "unknown",
+   "state_class": "measurement",
+   "translation_key": "network_receive_bytes",
+   "unit": "kB/s"
+  },
+  "telegraf.local:9128_sweh00_network_receive_bytes_wg-home": {
+   "category": "None",
+   "device": [
+    [
+     "openmetrics",
+     "telegraf.local:9128_sweh00"
+    ]
+   ],
+   "device_class": "data_rate",
+   "disabled_by": "None",
+   "entity_id": "sensor.telegraf_local_9128_sweh00_network_receive_bytes_wg_home",
+   "state": "unknown",
+   "state_class": "measurement",
+   "translation_key": "network_receive_bytes",
+   "unit": "kB/s"
+  },
+  "telegraf.local:9128_sweh00_network_transmit_bytes_ethfe": {
+   "category": "None",
+   "device": [
+    [
+     "openmetrics",
+     "telegraf.local:9128_sweh00"
+    ]
+   ],
+   "device_class": "data_rate",
+   "disabled_by": "None",
+   "entity_id": "sensor.telegraf_local_9128_sweh00_network_transmit_bytes_ethfe",
+   "state": "unknown",
+   "state_class": "measurement",
+   "translation_key": "network_transmit_bytes",
+   "unit": "kB/s"
+  },
+  "telegraf.local:9128_sweh00_network_transmit_bytes_ethsrv": {
+   "category": "None",
+   "device": [
+    [
+     "openmetrics",
+     "telegraf.local:9128_sweh00"
+    ]
+   ],
+   "device_class": "data_rate",
+   "disabled_by": "None",
+   "entity_id": "sensor.telegraf_local_9128_sweh00_network_transmit_bytes_ethsrv",
+   "state": "unknown",
+   "state_class": "measurement",
+   "translation_key": "network_transmit_bytes",
+   "unit": "kB/s"
+  },
+  "telegraf.local:9128_sweh00_network_transmit_bytes_wg-home": {
+   "category": "None",
+   "device": [
+    [
+     "openmetrics",
+     "telegraf.local:9128_sweh00"
+    ]
+   ],
+   "device_class": "data_rate",
+   "disabled_by": "None",
+   "entity_id": "sensor.telegraf_local_9128_sweh00_network_transmit_bytes_wg_home",
+   "state": "unknown",
+   "state_class": "measurement",
+   "translation_key": "network_transmit_bytes",
+   "unit": "kB/s"
+  },
+  "telegraf.local:9128_sweh00_swap_usage_bytes": {
+   "category": "None",
+   "device": [
+    [
+     "openmetrics",
+     "telegraf.local:9128_sweh00"
+    ]
+   ],
+   "device_class": "data_size",
+   "disabled_by": "None",
+   "entity_id": "sensor.telegraf_local_9128_sweh00_swap_usage_bytes",
+   "state": "907.464704",
+   "state_class": "measurement",
+   "translation_key": "swap_usage_bytes",
+   "unit": "MB"
+  },
+  "telegraf.local:9128_sweh00_swap_usage_pct": {
+   "category": "None",
+   "device": [
+    [
+     "openmetrics",
+     "telegraf.local:9128_sweh00"
+    ]
+   ],
+   "device_class": null,
+   "disabled_by": "None",
+   "entity_id": "sensor.telegraf_local_9128_sweh00_swap_usage_pct",
+   "state": "48.8114883219832",
+   "state_class": "measurement",
+   "translation_key": "swap_usage_pct",
+   "unit": "%"
+  },
+  "telegraf.local:9128_sweh00_uptime_seconds": {
+   "category": "None",
+   "device": [
+    [
+     "openmetrics",
+     "telegraf.local:9128_sweh00"
+    ]
+   ],
+   "device_class": "duration",
+   "disabled_by": "None",
+   "entity_id": "sensor.telegraf_local_9128_sweh00_uptime_seconds",
+   "state": "3.95480324074074",
+   "state_class": "measurement",
+   "translation_key": "uptime_seconds",
+   "unit": "d"
+  }
+ }
+}

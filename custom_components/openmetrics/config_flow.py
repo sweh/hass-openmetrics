@@ -38,12 +38,19 @@ from .client import (
 from .const import (
     CONF_METRICS,
     CONF_RESOURCES,
+    CONF_TELEGRAF_RESOURCES,
     DEFAULT_SCAN_INTERVAL,
     DOMAIN,
 )
 from .metrics.data import MetadataData
 from .metrics.processor import MetricsError, ResourcesError
 from .options_flow import OpenMetricsOptionsFlowHandler
+from .providers.telegraf_catalog import OPT_IN_GROUPS
+from .telegraf_entities import (
+    resource_field,
+    resource_selector,
+    selectable_resources,
+)
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -207,7 +214,11 @@ class OpenMetricsConfigFlowHandler(ConfigFlow, domain=DOMAIN):
         """Handle the metrics definition step."""
         errors: dict[str, str] = {}
         available_metrics = self.metadata.available_metrics
-        selected = available_metrics
+        # High-cardinality metric groups are opt-in
+        selected = [m for m in available_metrics if m not in OPT_IN_GROUPS]
+        # Resources of high-cardinality scopes (systemd units, disks, ...)
+        options, default = selectable_resources(self.metadata.resources.values())
+        chosen = default
         # Process user input if provided
         if user_input is not None:
             try:
@@ -220,6 +231,10 @@ class OpenMetricsConfigFlowHandler(ConfigFlow, domain=DOMAIN):
                         if metric not in metrics:
                             metrics.append(metric)
                 self.data[CONF_METRICS] = metrics
+                if options and CONF_TELEGRAF_RESOURCES in user_input:
+                    self.data[CONF_TELEGRAF_RESOURCES] = sorted(
+                        t for t in user_input[CONF_TELEGRAF_RESOURCES] if t in options
+                    )
                 # Create entry
                 return self.async_create_entry(title=self.title, data=self.data)
             except MetricsError as e:
@@ -230,6 +245,7 @@ class OpenMetricsConfigFlowHandler(ConfigFlow, domain=DOMAIN):
                 errors["base"] = "invalid_input"
             finally:
                 selected = user_input.get(CONF_METRICS, [])
+                chosen = user_input.get(CONF_TELEGRAF_RESOURCES, default)
         # Define data schema
         data_schema = vol.Schema(
             {
@@ -247,6 +263,10 @@ class OpenMetricsConfigFlowHandler(ConfigFlow, domain=DOMAIN):
             },
             extra=vol.ALLOW_EXTRA,
         )
+        if options:
+            data_schema = data_schema.extend(
+                {resource_field(chosen): resource_selector(options)}
+            )
         # Show form
         return self.async_show_form(
             step_id="metrics", data_schema=data_schema, errors=errors, last_step=True

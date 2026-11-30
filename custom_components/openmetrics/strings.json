@@ -16,9 +16,13 @@
         "step": {
             "metrics": {
                 "data": {
-                    "metrics": "Available metrics"
+                    "metrics": "Available metrics",
+                    "telegraf_resources": "Resources of high-cardinality groups"
                 },
-                "description": "Define the metrics to be collected"
+                "description": "Define the metrics to be collected",
+                "data_description": {
+                    "telegraf_resources": "Only the selected systemd units, plugin instances, disks, interfaces and databases get entities."
+                }
             },
             "resources": {
                 "data": {
@@ -92,6 +96,733 @@
             },
             "fail2ban_total_failed": {
                 "name": "Fail2ban – Currently failed (total)"
+            },
+            "cpu_user_pct": {
+                "name": "CPU user"
+            },
+            "cpu_system_pct": {
+                "name": "CPU system"
+            },
+            "cpu_iowait_pct": {
+                "name": "CPU I/O wait"
+            },
+            "cpu_nice_pct": {
+                "name": "CPU nice"
+            },
+            "cpu_idle_pct": {
+                "name": "CPU idle"
+            },
+            "cpu_steal_pct": {
+                "name": "CPU steal"
+            },
+            "memory_available_bytes": {
+                "name": "Memory available"
+            },
+            "memory_free_bytes": {
+                "name": "Memory free"
+            },
+            "memory_cached_bytes": {
+                "name": "Memory cached"
+            },
+            "memory_buffered_bytes": {
+                "name": "Memory buffered"
+            },
+            "swap_total_bytes": {
+                "name": "Swap total"
+            },
+            "swap_in_bytes": {
+                "name": "Swapped in"
+            },
+            "swap_out_bytes": {
+                "name": "Swapped out"
+            },
+            "conntrack_count": {
+                "name": "Connection tracking entries"
+            },
+            "conntrack_max": {
+                "name": "Connection tracking limit"
+            },
+            "conntrack_usage_pct": {
+                "name": "Connection tracking usage"
+            },
+            "psi_pressure": {
+                "name": "Pressure {pressure} – Stall share"
+            },
+            "psi_stall_total": {
+                "name": "Pressure {pressure} – Total stall time"
+            },
+            "network_received_total": {
+                "name": "Interface {interface} – Received total"
+            },
+            "network_sent_total": {
+                "name": "Interface {interface} – Sent total"
+            },
+            "network_packets_received_total": {
+                "name": "Interface {interface} – Packets received total"
+            },
+            "network_packets_received_rate": {
+                "name": "Interface {interface} – Packets received rate"
+            },
+            "network_packets_sent_total": {
+                "name": "Interface {interface} – Packets sent total"
+            },
+            "network_packets_sent_rate": {
+                "name": "Interface {interface} – Packets sent rate"
+            },
+            "network_errors_in_total": {
+                "name": "Interface {interface} – Receive errors total"
+            },
+            "network_errors_in_rate": {
+                "name": "Interface {interface} – Receive errors rate"
+            },
+            "network_errors_out_total": {
+                "name": "Interface {interface} – Transmit errors total"
+            },
+            "network_errors_out_rate": {
+                "name": "Interface {interface} – Transmit errors rate"
+            },
+            "network_drops_in_total": {
+                "name": "Interface {interface} – Receive drops total"
+            },
+            "network_drops_in_rate": {
+                "name": "Interface {interface} – Receive drops rate"
+            },
+            "network_drops_out_total": {
+                "name": "Interface {interface} – Transmit drops total"
+            },
+            "network_drops_out_rate": {
+                "name": "Interface {interface} – Transmit drops rate"
+            },
+            "disk_read_bytes_total": {
+                "name": "Disk {disk} – Read total"
+            },
+            "disk_write_bytes_total": {
+                "name": "Disk {disk} – Written total"
+            },
+            "disk_read_throughput": {
+                "name": "Disk {disk} – Read throughput"
+            },
+            "disk_write_throughput": {
+                "name": "Disk {disk} – Write throughput"
+            },
+            "disk_read_iops": {
+                "name": "Disk {disk} – Read IOPS"
+            },
+            "disk_write_iops": {
+                "name": "Disk {disk} – Write IOPS"
+            },
+            "disk_reads_total": {
+                "name": "Disk {disk} – Reads total"
+            },
+            "disk_writes_total": {
+                "name": "Disk {disk} – Writes total"
+            },
+            "disk_merged_reads_total": {
+                "name": "Disk {disk} – Merged reads total"
+            },
+            "disk_merged_writes_total": {
+                "name": "Disk {disk} – Merged writes total"
+            },
+            "disk_read_time_total": {
+                "name": "Disk {disk} – Read time total"
+            },
+            "disk_write_time_total": {
+                "name": "Disk {disk} – Write time total"
+            },
+            "disk_io_time_total": {
+                "name": "Disk {disk} – Busy time total"
+            },
+            "disk_weighted_io_time_total": {
+                "name": "Disk {disk} – Weighted I/O time total"
+            },
+            "disk_read_latency": {
+                "name": "Disk {disk} – Average read latency"
+            },
+            "disk_write_latency": {
+                "name": "Disk {disk} – Average write latency"
+            },
+            "disk_utilisation": {
+                "name": "Disk {disk} – Utilisation"
+            },
+            "disk_await": {
+                "name": "Disk {disk} – Average wait time"
+            },
+            "disk_io_in_progress": {
+                "name": "Disk {disk} – I/O operations in progress"
+            },
+            "unit_active_state": {
+                "name": "Unit {unit} – State",
+                "state": {
+                    "active": "Active",
+                    "reloading": "Reloading",
+                    "inactive": "Inactive",
+                    "failed": "Failed",
+                    "activating": "Activating",
+                    "deactivating": "Deactivating"
+                }
+            },
+            "unit_sub_state": {
+                "name": "Unit {unit} – Sub state"
+            },
+            "unit_load_state": {
+                "name": "Unit {unit} – Load state"
+            },
+            "unit_memory_bytes": {
+                "name": "Unit {unit} – Memory"
+            },
+            "unit_memory_peak_bytes": {
+                "name": "Unit {unit} – Memory peak"
+            },
+            "unit_memory_available_bytes": {
+                "name": "Unit {unit} – Memory available"
+            },
+            "unit_swap_bytes": {
+                "name": "Unit {unit} – Swap"
+            },
+            "unit_swap_peak_bytes": {
+                "name": "Unit {unit} – Swap peak"
+            },
+            "unit_restarts": {
+                "name": "Unit {unit} – Restarts"
+            },
+            "unit_pid": {
+                "name": "Unit {unit} – Main PID"
+            },
+            "unit_status_errno": {
+                "name": "Unit {unit} – Status errno"
+            },
+            "unit_active_since": {
+                "name": "Unit {unit} – Active since"
+            },
+            "unit_uptime": {
+                "name": "Unit {unit} – Uptime"
+            },
+            "systemd_failed_units": {
+                "name": "Systemd failed units"
+            },
+            "unit_cpu_time_total": {
+                "name": "Unit {unit} – CPU time total"
+            },
+            "unit_cpu_usage_pct": {
+                "name": "Unit {unit} – CPU usage (of one CPU)"
+            },
+            "unit_cpu_usage_host_pct": {
+                "name": "Unit {unit} – CPU usage (of all CPUs)"
+            },
+            "unit_tasks": {
+                "name": "Unit {unit} – Tasks"
+            },
+            "unit_tasks_max": {
+                "name": "Unit {unit} – Tasks limit"
+            },
+            "unit_tasks_pct": {
+                "name": "Unit {unit} – Task usage"
+            },
+            "unit_io_read_total": {
+                "name": "Unit {unit} – Disk read total"
+            },
+            "unit_io_read_rate": {
+                "name": "Unit {unit} – Disk read rate"
+            },
+            "unit_io_write_total": {
+                "name": "Unit {unit} – Disk write total"
+            },
+            "unit_io_write_rate": {
+                "name": "Unit {unit} – Disk write rate"
+            },
+            "unit_ip_ingress_total": {
+                "name": "Unit {unit} – Network ingress total"
+            },
+            "unit_ip_ingress_rate": {
+                "name": "Unit {unit} – Network ingress rate"
+            },
+            "unit_ip_egress_total": {
+                "name": "Unit {unit} – Network egress total"
+            },
+            "unit_ip_egress_rate": {
+                "name": "Unit {unit} – Network egress rate"
+            },
+            "unit_io_read_ops_total": {
+                "name": "Unit {unit} – Disk read operations total"
+            },
+            "unit_io_read_ops_rate": {
+                "name": "Unit {unit} – Disk read operations rate"
+            },
+            "unit_io_write_ops_total": {
+                "name": "Unit {unit} – Disk write operations total"
+            },
+            "unit_io_write_ops_rate": {
+                "name": "Unit {unit} – Disk write operations rate"
+            },
+            "unit_ip_ingress_packets_total": {
+                "name": "Unit {unit} – Network ingress packets total"
+            },
+            "unit_ip_ingress_packets_rate": {
+                "name": "Unit {unit} – Network ingress packets rate"
+            },
+            "unit_ip_egress_packets_total": {
+                "name": "Unit {unit} – Network egress packets total"
+            },
+            "unit_ip_egress_packets_rate": {
+                "name": "Unit {unit} – Network egress packets rate"
+            },
+            "wg_peers": {
+                "name": "WireGuard {interface} – Peers"
+            },
+            "wg_peers_with_handshake": {
+                "name": "WireGuard {interface} – Peers with handshake"
+            },
+            "wg_rx_total": {
+                "name": "WireGuard {interface} – Received total"
+            },
+            "wg_rx_rate": {
+                "name": "WireGuard {interface} – Received rate"
+            },
+            "wg_peer_rx_total": {
+                "name": "WireGuard peer {peer} – Received total"
+            },
+            "wg_peer_rx_rate": {
+                "name": "WireGuard peer {peer} – Received rate"
+            },
+            "wg_tx_total": {
+                "name": "WireGuard {interface} – Sent total"
+            },
+            "wg_tx_rate": {
+                "name": "WireGuard {interface} – Sent rate"
+            },
+            "wg_peer_tx_total": {
+                "name": "WireGuard peer {peer} – Sent total"
+            },
+            "wg_peer_tx_rate": {
+                "name": "WireGuard peer {peer} – Sent rate"
+            },
+            "wg_peer_last_handshake": {
+                "name": "WireGuard peer {peer} – Last handshake"
+            },
+            "wg_peer_handshake_age": {
+                "name": "WireGuard peer {peer} – Handshake age"
+            },
+            "fail2ban_banned_cumulative": {
+                "name": "Fail2ban {jail} – Banned total"
+            },
+            "fail2ban_banned_cumulative_sum": {
+                "name": "Fail2ban banned total (all jails)"
+            },
+            "fail2ban_failed_cumulative": {
+                "name": "Fail2ban {jail} – Failed total"
+            },
+            "fail2ban_failed_cumulative_sum": {
+                "name": "Fail2ban failed total (all jails)"
+            },
+            "postfix_queue_length": {
+                "name": "Postfix queue {queue} – Messages"
+            },
+            "postfix_queue_size": {
+                "name": "Postfix queue {queue} – Size"
+            },
+            "postfix_queue_age": {
+                "name": "Postfix queue {queue} – Oldest message age"
+            },
+            "postfix_total_length": {
+                "name": "Postfix queued messages"
+            },
+            "postfix_total_size": {
+                "name": "Postfix queued size"
+            },
+            "postfix_max_age": {
+                "name": "Postfix oldest queued message"
+            },
+            "pg_connections": {
+                "name": "PostgreSQL {database} – Connections"
+            },
+            "pg_cache_hit_ratio": {
+                "name": "PostgreSQL {database} – Cache hit ratio"
+            },
+            "pg_rollback_ratio": {
+                "name": "PostgreSQL {database} – Rollback ratio"
+            },
+            "pg_xact_commit_total": {
+                "name": "PostgreSQL {database} – Commits total"
+            },
+            "pg_xact_commit_rate": {
+                "name": "PostgreSQL {database} – Commits rate"
+            },
+            "pg_xact_rollback_total": {
+                "name": "PostgreSQL {database} – Rollbacks total"
+            },
+            "pg_xact_rollback_rate": {
+                "name": "PostgreSQL {database} – Rollbacks rate"
+            },
+            "pg_tup_returned_total": {
+                "name": "PostgreSQL {database} – Tuples returned total"
+            },
+            "pg_tup_returned_rate": {
+                "name": "PostgreSQL {database} – Tuples returned rate"
+            },
+            "pg_tup_fetched_total": {
+                "name": "PostgreSQL {database} – Tuples fetched total"
+            },
+            "pg_tup_fetched_rate": {
+                "name": "PostgreSQL {database} – Tuples fetched rate"
+            },
+            "pg_tup_inserted_total": {
+                "name": "PostgreSQL {database} – Tuples inserted total"
+            },
+            "pg_tup_inserted_rate": {
+                "name": "PostgreSQL {database} – Tuples inserted rate"
+            },
+            "pg_tup_updated_total": {
+                "name": "PostgreSQL {database} – Tuples updated total"
+            },
+            "pg_tup_updated_rate": {
+                "name": "PostgreSQL {database} – Tuples updated rate"
+            },
+            "pg_tup_deleted_total": {
+                "name": "PostgreSQL {database} – Tuples deleted total"
+            },
+            "pg_tup_deleted_rate": {
+                "name": "PostgreSQL {database} – Tuples deleted rate"
+            },
+            "pg_deadlocks_total": {
+                "name": "PostgreSQL {database} – Deadlocks total"
+            },
+            "pg_conflicts_total": {
+                "name": "PostgreSQL {database} – Conflicts total"
+            },
+            "pg_temp_files_total": {
+                "name": "PostgreSQL {database} – Temporary files total"
+            },
+            "pg_sessions_total": {
+                "name": "PostgreSQL {database} – Sessions total"
+            },
+            "pg_sessions_abandoned_total": {
+                "name": "PostgreSQL {database} – Abandoned sessions total"
+            },
+            "pg_sessions_fatal_total": {
+                "name": "PostgreSQL {database} – Sessions terminated by fatal errors"
+            },
+            "pg_sessions_killed_total": {
+                "name": "PostgreSQL {database} – Sessions killed by operator"
+            },
+            "pg_checksum_failures_total": {
+                "name": "PostgreSQL {database} – Checksum failures total"
+            },
+            "pg_temp_bytes_total": {
+                "name": "PostgreSQL {database} – Temporary file volume total"
+            },
+            "pg_blk_read_time_total": {
+                "name": "PostgreSQL {database} – Block read time total"
+            },
+            "pg_blk_write_time_total": {
+                "name": "PostgreSQL {database} – Block write time total"
+            },
+            "pg_session_time_total": {
+                "name": "PostgreSQL {database} – Session time total"
+            },
+            "pg_active_time_total": {
+                "name": "PostgreSQL {database} – Active time total"
+            },
+            "pg_idle_in_transaction_time_total": {
+                "name": "PostgreSQL {database} – Idle in transaction time total"
+            },
+            "redis_clients": {
+                "name": "Redis {instance} – Clients"
+            },
+            "redis_blocked_clients": {
+                "name": "Redis {instance} – Blocked clients"
+            },
+            "redis_ops_per_second": {
+                "name": "Redis {instance} – Operations per second"
+            },
+            "redis_memory_used_bytes": {
+                "name": "Redis {instance} – Memory used"
+            },
+            "redis_memory_rss_bytes": {
+                "name": "Redis {instance} – Memory RSS"
+            },
+            "redis_memory_peak_bytes": {
+                "name": "Redis {instance} – Memory peak"
+            },
+            "redis_maxmemory_bytes": {
+                "name": "Redis {instance} – Memory limit"
+            },
+            "redis_memory_usage_pct": {
+                "name": "Redis {instance} – Memory usage of limit"
+            },
+            "redis_fragmentation_ratio": {
+                "name": "Redis {instance} – Memory fragmentation ratio"
+            },
+            "redis_keyspace_hitrate_pct": {
+                "name": "Redis {instance} – Keyspace hit rate"
+            },
+            "redis_uptime": {
+                "name": "Redis {instance} – Uptime"
+            },
+            "redis_last_save": {
+                "name": "Redis {instance} – Last RDB save"
+            },
+            "redis_commands_total": {
+                "name": "Redis {instance} – Commands total"
+            },
+            "redis_commands_rate": {
+                "name": "Redis {instance} – Commands rate"
+            },
+            "redis_connections_total": {
+                "name": "Redis {instance} – Connections received total"
+            },
+            "redis_rejected_connections_total": {
+                "name": "Redis {instance} – Connections rejected total"
+            },
+            "redis_keyspace_hits_total": {
+                "name": "Redis {instance} – Keyspace hits total"
+            },
+            "redis_keyspace_misses_total": {
+                "name": "Redis {instance} – Keyspace misses total"
+            },
+            "redis_expired_keys_total": {
+                "name": "Redis {instance} – Expired keys total"
+            },
+            "redis_evicted_keys_total": {
+                "name": "Redis {instance} – Evicted keys total"
+            },
+            "redis_net_input_total": {
+                "name": "Redis {instance} – Network input total"
+            },
+            "redis_net_output_total": {
+                "name": "Redis {instance} – Network output total"
+            },
+            "redis_db_keys": {
+                "name": "Redis {database} – Keys"
+            },
+            "redis_db_expires": {
+                "name": "Redis {database} – Keys with expiry"
+            },
+            "nginx_active_connections": {
+                "name": "nginx {server} – Active connections"
+            },
+            "nginx_reading_connections": {
+                "name": "nginx {server} – Reading connections"
+            },
+            "nginx_writing_connections": {
+                "name": "nginx {server} – Writing connections"
+            },
+            "nginx_waiting_connections": {
+                "name": "nginx {server} – Waiting connections"
+            },
+            "nginx_requests_total": {
+                "name": "nginx {server} – Requests total"
+            },
+            "nginx_requests_rate": {
+                "name": "nginx {server} – Requests rate"
+            },
+            "nginx_accepts_total": {
+                "name": "nginx {server} – Accepted connections total"
+            },
+            "nginx_handled_total": {
+                "name": "nginx {server} – Handled connections total"
+            },
+            "haproxy_idle_pct": {
+                "name": "HAProxy {server} – Process idle time"
+            },
+            "haproxy_version": {
+                "name": "HAProxy {server} – Version"
+            },
+            "haproxy_scrapes_total": {
+                "name": "HAProxy {server} – Exporter scrapes total"
+            },
+            "haproxy_csv_parse_failures_total": {
+                "name": "HAProxy {server} – CSV parse failures total"
+            },
+            "rspamd_version": {
+                "name": "Rspamd version"
+            },
+            "rspamd_uptime": {
+                "name": "Rspamd uptime"
+            },
+            "rspamd_scanned_total": {
+                "name": "Rspamd scanned messages total"
+            },
+            "rspamd_spam_total": {
+                "name": "Rspamd spam messages total"
+            },
+            "rspamd_ham_total": {
+                "name": "Rspamd ham messages total"
+            },
+            "rspamd_learned_total": {
+                "name": "Rspamd learned messages total"
+            },
+            "rspamd_total_learns_total": {
+                "name": "Rspamd learn operations total"
+            },
+            "rspamd_bayes_ham_learned_total": {
+                "name": "Rspamd Bayes ham learned total"
+            },
+            "rspamd_bayes_spam_learned_total": {
+                "name": "Rspamd Bayes spam learned total"
+            },
+            "rspamd_spam_pct": {
+                "name": "Rspamd spam share"
+            },
+            "rspamd_ham_pct": {
+                "name": "Rspamd ham share"
+            },
+            "rspamd_scan_time_avg": {
+                "name": "Rspamd scan time (average)"
+            },
+            "rspamd_scan_time_min": {
+                "name": "Rspamd scan time (minimum)"
+            },
+            "rspamd_scan_time_max": {
+                "name": "Rspamd scan time (maximum)"
+            },
+            "rspamd_scan_time_samples": {
+                "name": "Rspamd scan time samples"
+            },
+            "rspamd_bytes_allocated": {
+                "name": "Rspamd memory allocated"
+            },
+            "rspamd_fuzzy_hashes": {
+                "name": "Rspamd fuzzy hashes"
+            },
+            "rspamd_action_total": {
+                "name": "Rspamd action {action} – Total"
+            },
+            "clamav_engine_version": {
+                "name": "ClamAV engine version"
+            },
+            "clamav_database_revision": {
+                "name": "ClamAV database revision"
+            },
+            "clamav_database_updated": {
+                "name": "ClamAV database timestamp"
+            },
+            "clamav_database_age": {
+                "name": "ClamAV database age"
+            },
+            "clamav_response_time": {
+                "name": "ClamAV response time"
+            },
+            "internal_agent_gather_errors_total": {
+                "name": "Telegraf gather errors total"
+            },
+            "internal_agent_gather_timeouts_total": {
+                "name": "Telegraf gather timeouts total"
+            },
+            "internal_agent_metrics_dropped_total": {
+                "name": "Telegraf metrics dropped total"
+            },
+            "internal_agent_metrics_rejected_total": {
+                "name": "Telegraf metrics rejected total"
+            },
+            "internal_agent_metrics_gathered_total": {
+                "name": "Telegraf metrics gathered total"
+            },
+            "internal_agent_metrics_written_total": {
+                "name": "Telegraf metrics written total"
+            },
+            "internal_gather_time": {
+                "name": "Telegraf plugin {plugin} – Gather time"
+            },
+            "internal_gather_errors_total": {
+                "name": "Telegraf plugin {plugin} – Errors total"
+            },
+            "internal_gather_timeouts_total": {
+                "name": "Telegraf plugin {plugin} – Timeouts total"
+            },
+            "internal_gather_startup_errors_total": {
+                "name": "Telegraf plugin {plugin} – Startup errors total"
+            },
+            "internal_gather_metrics_gathered_total": {
+                "name": "Telegraf plugin {plugin} – Metrics gathered total"
+            },
+            "internal_write_metrics_written_total": {
+                "name": "Telegraf output {output} – Metrics written total"
+            },
+            "internal_write_metrics_dropped_total": {
+                "name": "Telegraf output {output} – Metrics dropped total"
+            },
+            "internal_write_metrics_filtered_total": {
+                "name": "Telegraf output {output} – Metrics filtered total"
+            },
+            "internal_write_errors_total": {
+                "name": "Telegraf output {output} – Errors total"
+            },
+            "internal_write_time": {
+                "name": "Telegraf output {output} – Write time"
+            },
+            "internal_write_buffer_size": {
+                "name": "Telegraf output {output} – Buffer size"
+            },
+            "maintenance_pending": {
+                "name": "Maintenance pending requests"
+            },
+            "maintenance_running": {
+                "name": "Maintenance running requests"
+            },
+            "maintenance_scheduled": {
+                "name": "Maintenance scheduled requests"
+            },
+            "maintenance_failed": {
+                "name": "Maintenance failed requests"
+            },
+            "maintenance_completed": {
+                "name": "Maintenance completed requests"
+            },
+            "maintenance_in_maintenance_duration": {
+                "name": "Maintenance duration"
+            },
+            "maintenance_last_run_exec_duration": {
+                "name": "Maintenance last execution duration"
+            },
+            "maintenance_last_run_prepare_duration": {
+                "name": "Maintenance last preparation duration"
+            },
+            "maintenance_last_run_age": {
+                "name": "Time since last maintenance run"
+            },
+            "maintenance_longest_in_queue": {
+                "name": "Maintenance longest time in queue"
+            },
+            "maintenance_running_for": {
+                "name": "Maintenance request running for"
+            },
+            "maintenance_next_due": {
+                "name": "Maintenance next request due"
+            },
+            "maintenance_highest_retry": {
+                "name": "Maintenance highest retry count"
+            }
+        },
+        "binary_sensor": {
+            "unit_active": {
+                "name": "Unit {unit} – Active"
+            },
+            "unit_problem": {
+                "name": "Unit {unit} – Problem"
+            },
+            "wg_up": {
+                "name": "WireGuard {interface} – Metrics collection"
+            },
+            "wg_peer_recent_handshake": {
+                "name": "WireGuard peer {peer} – Recent handshake"
+            },
+            "wg_peer_has_handshake": {
+                "name": "WireGuard peer {peer} – Handshake completed once"
+            },
+            "fail2ban_up": {
+                "name": "Fail2ban {jail} – Status collected"
+            },
+            "haproxy_up": {
+                "name": "HAProxy {server} – Reachable"
+            },
+            "rspamd_up": {
+                "name": "Rspamd running"
+            },
+            "clamav_up": {
+                "name": "ClamAV running"
+            },
+            "clamav_version_query_ok": {
+                "name": "ClamAV version query"
             }
         }
     },
@@ -108,10 +839,12 @@
                 "data": {
                     "resources": "Resources to be monitored",
                     "metrics": "Metrics to be collected",
-                    "scan_interval": "Scan interval [s]"
+                    "scan_interval": "Scan interval [s]",
+                    "telegraf_resources": "Resources of high-cardinality groups"
                 },
                 "data_description": {
-                    "metrics": "Note: The selection is applied to all resources."
+                    "metrics": "Note: The selection is applied to all resources.",
+                    "telegraf_resources": "Only the selected systemd units, plugin instances, disks, interfaces and databases get entities."
                 }
             }
         }
@@ -136,7 +869,24 @@
                 "fail2ban_banned": "Fail2ban – Currently banned",
                 "fail2ban_failed": "Fail2ban – Currently failed",
                 "fail2ban_total_banned": "Fail2ban – Currently banned (total)",
-                "fail2ban_total_failed": "Fail2ban – Currently failed (total)"
+                "fail2ban_total_failed": "Fail2ban – Currently failed (total)",
+                "telegraf_host": "Host details (CPU, memory, swap, connection tracking)",
+                "telegraf_psi": "Pressure stall information",
+                "telegraf_network": "Network interface counters",
+                "telegraf_diskio": "Disk I/O",
+                "telegraf_systemd": "Systemd units",
+                "telegraf_systemd_accounting": "Systemd resource accounting",
+                "telegraf_wireguard": "WireGuard",
+                "telegraf_fail2ban": "Fail2ban counters and status",
+                "telegraf_postfix": "Postfix queues",
+                "telegraf_postgresql": "PostgreSQL databases",
+                "telegraf_redis": "Redis instances",
+                "telegraf_nginx": "nginx",
+                "telegraf_haproxy": "HAProxy",
+                "telegraf_rspamd": "Rspamd",
+                "telegraf_clamav": "ClamAV",
+                "telegraf_internal": "Telegraf self-monitoring",
+                "telegraf_maintenance": "Maintenance requests"
             }
         }
     }

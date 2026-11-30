@@ -37,6 +37,10 @@ class ResourceInfoData:
     filesystem_metrics: dict[str, set[str]] | None = None
     # Metric keys available per Fail2ban jail (None = unrestricted)
     jail_metrics: dict[str, set[str]] | None = None
+    # Extended metrics: spec keys per resource scope and identity, display names
+    # of the identities
+    scoped_metrics: dict[str, dict[str, set[str]]] | None = None
+    scoped_labels: dict[str, dict[str, str]] | None = None
 
 
 @dataclass

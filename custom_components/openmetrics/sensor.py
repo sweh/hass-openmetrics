@@ -60,6 +60,9 @@ from .providers.node_exporter import (
     METRIC_VIRTUAL_RESOURCE_UPTIME,
     METRIC_VIRTUAL_RESOURCES,
 )
+from .providers.telegraf_catalog import SENSOR
+from .providers.telegraf_extended import UNAVAILABLE_KEY
+from .telegraf_entities import create_telegraf_entities
 
 FAIL2BAN_ICON = "mdi:shield-lock-outline"
 SENSORS = {
@@ -328,6 +331,9 @@ def create_resource_sensors(
             else:
                 sensor = OpenMetricsSensor(coordinator, description, device_info)
                 sensors.append(sensor)
+    sensors.extend(
+        create_telegraf_entities(resource, host, coordinator, metric_keys, SENSOR)
+    )
     return sensors
 
 
@@ -418,6 +424,21 @@ class OpenMetricsSensor(OpenMetricsBaseEntity, SensorEntity):
         if self._attr_unique_id:
             # Replace invalid characters in the unique ID with underscores
             self.entity_id = f"sensor.{self._attr_unique_id.replace('.', '_').replace(':', '_').replace('/', '_')}"
+
+    @property
+    def available(self) -> bool:
+        """Return False if the source of the value is known not to be collected."""
+        if not super().available:
+            return False
+        resource = self.device_info.get("name")
+        if not resource or not self.coordinator.data:
+            return True
+        key = self.entity_description.key
+        if self.identity:
+            key += "_" + self.identity
+        return key not in self.coordinator.data.get(resource, {}).get(
+            UNAVAILABLE_KEY, ()
+        )
 
     @property
     def native_value(self) -> StateType:

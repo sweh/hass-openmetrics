@@ -16,9 +16,13 @@
         "step": {
             "metrics": {
                 "data": {
-                    "metrics": "Verfügbare Metriken"
+                    "metrics": "Verfügbare Metriken",
+                    "telegraf_resources": "Ressourcen umfangreicher Gruppen"
                 },
-                "description": "Definiere die zu sammelnden Metriken"
+                "description": "Definiere die zu sammelnden Metriken",
+                "data_description": {
+                    "telegraf_resources": "Nur für die ausgewählten Systemd-Units, Plugin-Instanzen, Laufwerke, Schnittstellen und Datenbanken werden Entitäten angelegt."
+                }
             },
             "resources": {
                 "data": {
@@ -176,6 +180,733 @@
             },
             "fail2ban_total_failed": {
                 "name": "Fail2ban – Aktuell fehlgeschlagen (gesamt)"
+            },
+            "cpu_user_pct": {
+                "name": "CPU Benutzer"
+            },
+            "cpu_system_pct": {
+                "name": "CPU System"
+            },
+            "cpu_iowait_pct": {
+                "name": "CPU I/O-Wartezeit"
+            },
+            "cpu_nice_pct": {
+                "name": "CPU Nice"
+            },
+            "cpu_idle_pct": {
+                "name": "CPU Leerlauf"
+            },
+            "cpu_steal_pct": {
+                "name": "CPU Steal"
+            },
+            "memory_available_bytes": {
+                "name": "Speicher verfügbar"
+            },
+            "memory_free_bytes": {
+                "name": "Speicher frei"
+            },
+            "memory_cached_bytes": {
+                "name": "Speicher im Cache"
+            },
+            "memory_buffered_bytes": {
+                "name": "Speicher gepuffert"
+            },
+            "swap_total_bytes": {
+                "name": "Swap gesamt"
+            },
+            "swap_in_bytes": {
+                "name": "Eingelagert (Swap-in)"
+            },
+            "swap_out_bytes": {
+                "name": "Ausgelagert (Swap-out)"
+            },
+            "conntrack_count": {
+                "name": "Connection-Tracking-Einträge"
+            },
+            "conntrack_max": {
+                "name": "Connection-Tracking-Limit"
+            },
+            "conntrack_usage_pct": {
+                "name": "Connection-Tracking-Auslastung"
+            },
+            "psi_pressure": {
+                "name": "Pressure {pressure} – Stall-Anteil"
+            },
+            "psi_stall_total": {
+                "name": "Pressure {pressure} – Stall-Zeit gesamt"
+            },
+            "network_received_total": {
+                "name": "Schnittstelle {interface} – Empfangen gesamt"
+            },
+            "network_sent_total": {
+                "name": "Schnittstelle {interface} – Gesendet gesamt"
+            },
+            "network_packets_received_total": {
+                "name": "Schnittstelle {interface} – Pakete empfangen gesamt"
+            },
+            "network_packets_received_rate": {
+                "name": "Schnittstelle {interface} – Pakete empfangen Rate"
+            },
+            "network_packets_sent_total": {
+                "name": "Schnittstelle {interface} – Pakete gesendet gesamt"
+            },
+            "network_packets_sent_rate": {
+                "name": "Schnittstelle {interface} – Pakete gesendet Rate"
+            },
+            "network_errors_in_total": {
+                "name": "Schnittstelle {interface} – Empfangsfehler gesamt"
+            },
+            "network_errors_in_rate": {
+                "name": "Schnittstelle {interface} – Empfangsfehler Rate"
+            },
+            "network_errors_out_total": {
+                "name": "Schnittstelle {interface} – Sendefehler gesamt"
+            },
+            "network_errors_out_rate": {
+                "name": "Schnittstelle {interface} – Sendefehler Rate"
+            },
+            "network_drops_in_total": {
+                "name": "Schnittstelle {interface} – Empfangsverluste gesamt"
+            },
+            "network_drops_in_rate": {
+                "name": "Schnittstelle {interface} – Empfangsverluste Rate"
+            },
+            "network_drops_out_total": {
+                "name": "Schnittstelle {interface} – Sendeverluste gesamt"
+            },
+            "network_drops_out_rate": {
+                "name": "Schnittstelle {interface} – Sendeverluste Rate"
+            },
+            "disk_read_bytes_total": {
+                "name": "Laufwerk {disk} – Gelesen gesamt"
+            },
+            "disk_write_bytes_total": {
+                "name": "Laufwerk {disk} – Geschrieben gesamt"
+            },
+            "disk_read_throughput": {
+                "name": "Laufwerk {disk} – Lesedurchsatz"
+            },
+            "disk_write_throughput": {
+                "name": "Laufwerk {disk} – Schreibdurchsatz"
+            },
+            "disk_read_iops": {
+                "name": "Laufwerk {disk} – Lese-IOPS"
+            },
+            "disk_write_iops": {
+                "name": "Laufwerk {disk} – Schreib-IOPS"
+            },
+            "disk_reads_total": {
+                "name": "Laufwerk {disk} – Lesevorgänge gesamt"
+            },
+            "disk_writes_total": {
+                "name": "Laufwerk {disk} – Schreibvorgänge gesamt"
+            },
+            "disk_merged_reads_total": {
+                "name": "Laufwerk {disk} – Zusammengeführte Lesevorgänge gesamt"
+            },
+            "disk_merged_writes_total": {
+                "name": "Laufwerk {disk} – Zusammengeführte Schreibvorgänge gesamt"
+            },
+            "disk_read_time_total": {
+                "name": "Laufwerk {disk} – Lesezeit gesamt"
+            },
+            "disk_write_time_total": {
+                "name": "Laufwerk {disk} – Schreibzeit gesamt"
+            },
+            "disk_io_time_total": {
+                "name": "Laufwerk {disk} – Aktivzeit gesamt"
+            },
+            "disk_weighted_io_time_total": {
+                "name": "Laufwerk {disk} – Gewichtete I/O-Zeit gesamt"
+            },
+            "disk_read_latency": {
+                "name": "Laufwerk {disk} – Durchschnittliche Leselatenz"
+            },
+            "disk_write_latency": {
+                "name": "Laufwerk {disk} – Durchschnittliche Schreiblatenz"
+            },
+            "disk_utilisation": {
+                "name": "Laufwerk {disk} – Auslastung"
+            },
+            "disk_await": {
+                "name": "Laufwerk {disk} – Durchschnittliche Wartezeit"
+            },
+            "disk_io_in_progress": {
+                "name": "Laufwerk {disk} – Laufende I/O-Operationen"
+            },
+            "unit_active_state": {
+                "name": "Unit {unit} – Zustand",
+                "state": {
+                    "active": "Active",
+                    "reloading": "Reloading",
+                    "inactive": "Inactive",
+                    "failed": "Failed",
+                    "activating": "Activating",
+                    "deactivating": "Deactivating"
+                }
+            },
+            "unit_sub_state": {
+                "name": "Unit {unit} – Unterzustand"
+            },
+            "unit_load_state": {
+                "name": "Unit {unit} – Ladezustand"
+            },
+            "unit_memory_bytes": {
+                "name": "Unit {unit} – Speicher"
+            },
+            "unit_memory_peak_bytes": {
+                "name": "Unit {unit} – Speicher-Spitze"
+            },
+            "unit_memory_available_bytes": {
+                "name": "Unit {unit} – Speicher verfügbar"
+            },
+            "unit_swap_bytes": {
+                "name": "Unit {unit} – Swap"
+            },
+            "unit_swap_peak_bytes": {
+                "name": "Unit {unit} – Swap-Spitze"
+            },
+            "unit_restarts": {
+                "name": "Unit {unit} – Neustarts"
+            },
+            "unit_pid": {
+                "name": "Unit {unit} – Haupt-PID"
+            },
+            "unit_status_errno": {
+                "name": "Unit {unit} – Status-Errno"
+            },
+            "unit_active_since": {
+                "name": "Unit {unit} – Aktiv seit"
+            },
+            "unit_uptime": {
+                "name": "Unit {unit} – Laufzeit"
+            },
+            "systemd_failed_units": {
+                "name": "Systemd fehlgeschlagene Units"
+            },
+            "unit_cpu_time_total": {
+                "name": "Unit {unit} – CPU-Zeit gesamt"
+            },
+            "unit_cpu_usage_pct": {
+                "name": "Unit {unit} – CPU-Nutzung (eines CPU-Kerns)"
+            },
+            "unit_cpu_usage_host_pct": {
+                "name": "Unit {unit} – CPU-Nutzung (aller CPU-Kerne)"
+            },
+            "unit_tasks": {
+                "name": "Unit {unit} – Tasks"
+            },
+            "unit_tasks_max": {
+                "name": "Unit {unit} – Task-Limit"
+            },
+            "unit_tasks_pct": {
+                "name": "Unit {unit} – Task-Auslastung"
+            },
+            "unit_io_read_total": {
+                "name": "Unit {unit} – Lesen (Laufwerk) gesamt"
+            },
+            "unit_io_read_rate": {
+                "name": "Unit {unit} – Lesen (Laufwerk) Rate"
+            },
+            "unit_io_write_total": {
+                "name": "Unit {unit} – Schreiben (Laufwerk) gesamt"
+            },
+            "unit_io_write_rate": {
+                "name": "Unit {unit} – Schreiben (Laufwerk) Rate"
+            },
+            "unit_ip_ingress_total": {
+                "name": "Unit {unit} – Netzwerk eingehend gesamt"
+            },
+            "unit_ip_ingress_rate": {
+                "name": "Unit {unit} – Netzwerk eingehend Rate"
+            },
+            "unit_ip_egress_total": {
+                "name": "Unit {unit} – Netzwerk ausgehend gesamt"
+            },
+            "unit_ip_egress_rate": {
+                "name": "Unit {unit} – Netzwerk ausgehend Rate"
+            },
+            "unit_io_read_ops_total": {
+                "name": "Unit {unit} – Lesevorgänge (Laufwerk) gesamt"
+            },
+            "unit_io_read_ops_rate": {
+                "name": "Unit {unit} – Lesevorgänge (Laufwerk) Rate"
+            },
+            "unit_io_write_ops_total": {
+                "name": "Unit {unit} – Schreibvorgänge (Laufwerk) gesamt"
+            },
+            "unit_io_write_ops_rate": {
+                "name": "Unit {unit} – Schreibvorgänge (Laufwerk) Rate"
+            },
+            "unit_ip_ingress_packets_total": {
+                "name": "Unit {unit} – Netzwerk-Pakete eingehend gesamt"
+            },
+            "unit_ip_ingress_packets_rate": {
+                "name": "Unit {unit} – Netzwerk-Pakete eingehend Rate"
+            },
+            "unit_ip_egress_packets_total": {
+                "name": "Unit {unit} – Netzwerk-Pakete ausgehend gesamt"
+            },
+            "unit_ip_egress_packets_rate": {
+                "name": "Unit {unit} – Netzwerk-Pakete ausgehend Rate"
+            },
+            "wg_peers": {
+                "name": "WireGuard {interface} – Peers"
+            },
+            "wg_peers_with_handshake": {
+                "name": "WireGuard {interface} – Peers mit Handshake"
+            },
+            "wg_rx_total": {
+                "name": "WireGuard {interface} – Empfangen gesamt"
+            },
+            "wg_rx_rate": {
+                "name": "WireGuard {interface} – Empfangen Rate"
+            },
+            "wg_peer_rx_total": {
+                "name": "WireGuard-Peer {peer} – Empfangen gesamt"
+            },
+            "wg_peer_rx_rate": {
+                "name": "WireGuard-Peer {peer} – Empfangen Rate"
+            },
+            "wg_tx_total": {
+                "name": "WireGuard {interface} – Gesendet gesamt"
+            },
+            "wg_tx_rate": {
+                "name": "WireGuard {interface} – Gesendet Rate"
+            },
+            "wg_peer_tx_total": {
+                "name": "WireGuard-Peer {peer} – Gesendet gesamt"
+            },
+            "wg_peer_tx_rate": {
+                "name": "WireGuard-Peer {peer} – Gesendet Rate"
+            },
+            "wg_peer_last_handshake": {
+                "name": "WireGuard-Peer {peer} – Letzter Handshake"
+            },
+            "wg_peer_handshake_age": {
+                "name": "WireGuard-Peer {peer} – Handshake-Alter"
+            },
+            "fail2ban_banned_cumulative": {
+                "name": "Fail2ban {jail} – Gesperrt gesamt"
+            },
+            "fail2ban_banned_cumulative_sum": {
+                "name": "Fail2ban Gesperrt gesamt (alle Jails)"
+            },
+            "fail2ban_failed_cumulative": {
+                "name": "Fail2ban {jail} – Fehlgeschlagen gesamt"
+            },
+            "fail2ban_failed_cumulative_sum": {
+                "name": "Fail2ban Fehlgeschlagen gesamt (alle Jails)"
+            },
+            "postfix_queue_length": {
+                "name": "Postfix-Warteschlange {queue} – Nachrichten"
+            },
+            "postfix_queue_size": {
+                "name": "Postfix-Warteschlange {queue} – Größe"
+            },
+            "postfix_queue_age": {
+                "name": "Postfix-Warteschlange {queue} – Alter der ältesten Nachricht"
+            },
+            "postfix_total_length": {
+                "name": "Postfix Nachrichten in Warteschlangen"
+            },
+            "postfix_total_size": {
+                "name": "Postfix Größe der Warteschlangen"
+            },
+            "postfix_max_age": {
+                "name": "Postfix älteste Nachricht in Warteschlangen"
+            },
+            "pg_connections": {
+                "name": "PostgreSQL {database} – Verbindungen"
+            },
+            "pg_cache_hit_ratio": {
+                "name": "PostgreSQL {database} – Cache-Trefferquote"
+            },
+            "pg_rollback_ratio": {
+                "name": "PostgreSQL {database} – Rollback-Quote"
+            },
+            "pg_xact_commit_total": {
+                "name": "PostgreSQL {database} – Commits gesamt"
+            },
+            "pg_xact_commit_rate": {
+                "name": "PostgreSQL {database} – Commits Rate"
+            },
+            "pg_xact_rollback_total": {
+                "name": "PostgreSQL {database} – Rollbacks gesamt"
+            },
+            "pg_xact_rollback_rate": {
+                "name": "PostgreSQL {database} – Rollbacks Rate"
+            },
+            "pg_tup_returned_total": {
+                "name": "PostgreSQL {database} – Tupel gelesen gesamt"
+            },
+            "pg_tup_returned_rate": {
+                "name": "PostgreSQL {database} – Tupel gelesen Rate"
+            },
+            "pg_tup_fetched_total": {
+                "name": "PostgreSQL {database} – Tupel abgerufen gesamt"
+            },
+            "pg_tup_fetched_rate": {
+                "name": "PostgreSQL {database} – Tupel abgerufen Rate"
+            },
+            "pg_tup_inserted_total": {
+                "name": "PostgreSQL {database} – Tupel eingefügt gesamt"
+            },
+            "pg_tup_inserted_rate": {
+                "name": "PostgreSQL {database} – Tupel eingefügt Rate"
+            },
+            "pg_tup_updated_total": {
+                "name": "PostgreSQL {database} – Tupel aktualisiert gesamt"
+            },
+            "pg_tup_updated_rate": {
+                "name": "PostgreSQL {database} – Tupel aktualisiert Rate"
+            },
+            "pg_tup_deleted_total": {
+                "name": "PostgreSQL {database} – Tupel gelöscht gesamt"
+            },
+            "pg_tup_deleted_rate": {
+                "name": "PostgreSQL {database} – Tupel gelöscht Rate"
+            },
+            "pg_deadlocks_total": {
+                "name": "PostgreSQL {database} – Deadlocks gesamt"
+            },
+            "pg_conflicts_total": {
+                "name": "PostgreSQL {database} – Konflikte gesamt"
+            },
+            "pg_temp_files_total": {
+                "name": "PostgreSQL {database} – Temporäre Dateien gesamt"
+            },
+            "pg_sessions_total": {
+                "name": "PostgreSQL {database} – Sitzungen gesamt"
+            },
+            "pg_sessions_abandoned_total": {
+                "name": "PostgreSQL {database} – Abgebrochene Sitzungen gesamt"
+            },
+            "pg_sessions_fatal_total": {
+                "name": "PostgreSQL {database} – Sitzungen durch Fehler beendet"
+            },
+            "pg_sessions_killed_total": {
+                "name": "PostgreSQL {database} – Sitzungen durch Operator beendet"
+            },
+            "pg_checksum_failures_total": {
+                "name": "PostgreSQL {database} – Prüfsummenfehler gesamt"
+            },
+            "pg_temp_bytes_total": {
+                "name": "PostgreSQL {database} – Temporäre Dateien Volumen gesamt"
+            },
+            "pg_blk_read_time_total": {
+                "name": "PostgreSQL {database} – Blocklesezeit gesamt"
+            },
+            "pg_blk_write_time_total": {
+                "name": "PostgreSQL {database} – Blockschreibzeit gesamt"
+            },
+            "pg_session_time_total": {
+                "name": "PostgreSQL {database} – Sitzungszeit gesamt"
+            },
+            "pg_active_time_total": {
+                "name": "PostgreSQL {database} – Aktive Zeit gesamt"
+            },
+            "pg_idle_in_transaction_time_total": {
+                "name": "PostgreSQL {database} – Leerlauf in Transaktion gesamt"
+            },
+            "redis_clients": {
+                "name": "Redis {instance} – Clients"
+            },
+            "redis_blocked_clients": {
+                "name": "Redis {instance} – Blockierte Clients"
+            },
+            "redis_ops_per_second": {
+                "name": "Redis {instance} – Operationen pro Sekunde"
+            },
+            "redis_memory_used_bytes": {
+                "name": "Redis {instance} – Speicher belegt"
+            },
+            "redis_memory_rss_bytes": {
+                "name": "Redis {instance} – Speicher RSS"
+            },
+            "redis_memory_peak_bytes": {
+                "name": "Redis {instance} – Speicher-Spitze"
+            },
+            "redis_maxmemory_bytes": {
+                "name": "Redis {instance} – Speicherlimit"
+            },
+            "redis_memory_usage_pct": {
+                "name": "Redis {instance} – Speicherauslastung des Limits"
+            },
+            "redis_fragmentation_ratio": {
+                "name": "Redis {instance} – Speicherfragmentierung"
+            },
+            "redis_keyspace_hitrate_pct": {
+                "name": "Redis {instance} – Keyspace-Trefferquote"
+            },
+            "redis_uptime": {
+                "name": "Redis {instance} – Laufzeit"
+            },
+            "redis_last_save": {
+                "name": "Redis {instance} – Letzte RDB-Sicherung"
+            },
+            "redis_commands_total": {
+                "name": "Redis {instance} – Befehle gesamt"
+            },
+            "redis_commands_rate": {
+                "name": "Redis {instance} – Befehle Rate"
+            },
+            "redis_connections_total": {
+                "name": "Redis {instance} – Verbindungen empfangen gesamt"
+            },
+            "redis_rejected_connections_total": {
+                "name": "Redis {instance} – Verbindungen abgelehnt gesamt"
+            },
+            "redis_keyspace_hits_total": {
+                "name": "Redis {instance} – Keyspace-Treffer gesamt"
+            },
+            "redis_keyspace_misses_total": {
+                "name": "Redis {instance} – Keyspace-Fehlschläge gesamt"
+            },
+            "redis_expired_keys_total": {
+                "name": "Redis {instance} – Abgelaufene Schlüssel gesamt"
+            },
+            "redis_evicted_keys_total": {
+                "name": "Redis {instance} – Verdrängte Schlüssel gesamt"
+            },
+            "redis_net_input_total": {
+                "name": "Redis {instance} – Netzwerk Eingang gesamt"
+            },
+            "redis_net_output_total": {
+                "name": "Redis {instance} – Netzwerk Ausgang gesamt"
+            },
+            "redis_db_keys": {
+                "name": "Redis {database} – Schlüssel"
+            },
+            "redis_db_expires": {
+                "name": "Redis {database} – Schlüssel mit Ablauf"
+            },
+            "nginx_active_connections": {
+                "name": "nginx {server} – Aktive Verbindungen"
+            },
+            "nginx_reading_connections": {
+                "name": "nginx {server} – Lesende Verbindungen"
+            },
+            "nginx_writing_connections": {
+                "name": "nginx {server} – Schreibende Verbindungen"
+            },
+            "nginx_waiting_connections": {
+                "name": "nginx {server} – Wartende Verbindungen"
+            },
+            "nginx_requests_total": {
+                "name": "nginx {server} – Anfragen gesamt"
+            },
+            "nginx_requests_rate": {
+                "name": "nginx {server} – Anfragen Rate"
+            },
+            "nginx_accepts_total": {
+                "name": "nginx {server} – Angenommene Verbindungen gesamt"
+            },
+            "nginx_handled_total": {
+                "name": "nginx {server} – Bearbeitete Verbindungen gesamt"
+            },
+            "haproxy_idle_pct": {
+                "name": "HAProxy {server} – Prozess-Leerlaufzeit"
+            },
+            "haproxy_version": {
+                "name": "HAProxy {server} – Version"
+            },
+            "haproxy_scrapes_total": {
+                "name": "HAProxy {server} – Exporter-Abrufe gesamt"
+            },
+            "haproxy_csv_parse_failures_total": {
+                "name": "HAProxy {server} – CSV-Parsefehler gesamt"
+            },
+            "rspamd_version": {
+                "name": "Rspamd-Version"
+            },
+            "rspamd_uptime": {
+                "name": "Rspamd-Laufzeit"
+            },
+            "rspamd_scanned_total": {
+                "name": "Rspamd gescannte Nachrichten gesamt"
+            },
+            "rspamd_spam_total": {
+                "name": "Rspamd Spam-Nachrichten gesamt"
+            },
+            "rspamd_ham_total": {
+                "name": "Rspamd Ham-Nachrichten gesamt"
+            },
+            "rspamd_learned_total": {
+                "name": "Rspamd gelernte Nachrichten gesamt"
+            },
+            "rspamd_total_learns_total": {
+                "name": "Rspamd Lernvorgänge gesamt"
+            },
+            "rspamd_bayes_ham_learned_total": {
+                "name": "Rspamd Bayes Ham gelernt gesamt"
+            },
+            "rspamd_bayes_spam_learned_total": {
+                "name": "Rspamd Bayes Spam gelernt gesamt"
+            },
+            "rspamd_spam_pct": {
+                "name": "Rspamd Spam-Anteil"
+            },
+            "rspamd_ham_pct": {
+                "name": "Rspamd Ham-Anteil"
+            },
+            "rspamd_scan_time_avg": {
+                "name": "Rspamd Scanzeit (Durchschnitt)"
+            },
+            "rspamd_scan_time_min": {
+                "name": "Rspamd Scanzeit (Minimum)"
+            },
+            "rspamd_scan_time_max": {
+                "name": "Rspamd Scanzeit (Maximum)"
+            },
+            "rspamd_scan_time_samples": {
+                "name": "Rspamd Scanzeit-Stichproben"
+            },
+            "rspamd_bytes_allocated": {
+                "name": "Rspamd Speicher belegt"
+            },
+            "rspamd_fuzzy_hashes": {
+                "name": "Rspamd Fuzzy-Hashes"
+            },
+            "rspamd_action_total": {
+                "name": "Rspamd-Aktion {action} – Gesamt"
+            },
+            "clamav_engine_version": {
+                "name": "ClamAV-Engine-Version"
+            },
+            "clamav_database_revision": {
+                "name": "ClamAV-Datenbank-Revision"
+            },
+            "clamav_database_updated": {
+                "name": "ClamAV-Datenbank-Zeitstempel"
+            },
+            "clamav_database_age": {
+                "name": "ClamAV-Datenbank-Alter"
+            },
+            "clamav_response_time": {
+                "name": "ClamAV-Antwortzeit"
+            },
+            "internal_agent_gather_errors_total": {
+                "name": "Telegraf Erfassungsfehler gesamt"
+            },
+            "internal_agent_gather_timeouts_total": {
+                "name": "Telegraf Erfassungs-Timeouts gesamt"
+            },
+            "internal_agent_metrics_dropped_total": {
+                "name": "Telegraf Metriken verworfen gesamt"
+            },
+            "internal_agent_metrics_rejected_total": {
+                "name": "Telegraf Metriken abgelehnt gesamt"
+            },
+            "internal_agent_metrics_gathered_total": {
+                "name": "Telegraf Metriken erfasst gesamt"
+            },
+            "internal_agent_metrics_written_total": {
+                "name": "Telegraf Metriken geschrieben gesamt"
+            },
+            "internal_gather_time": {
+                "name": "Telegraf-Plugin {plugin} – Erfassungsdauer"
+            },
+            "internal_gather_errors_total": {
+                "name": "Telegraf-Plugin {plugin} – Fehler gesamt"
+            },
+            "internal_gather_timeouts_total": {
+                "name": "Telegraf-Plugin {plugin} – Timeouts gesamt"
+            },
+            "internal_gather_startup_errors_total": {
+                "name": "Telegraf-Plugin {plugin} – Startfehler gesamt"
+            },
+            "internal_gather_metrics_gathered_total": {
+                "name": "Telegraf-Plugin {plugin} – Metriken erfasst gesamt"
+            },
+            "internal_write_metrics_written_total": {
+                "name": "Telegraf-Ausgabe {output} – Metriken geschrieben gesamt"
+            },
+            "internal_write_metrics_dropped_total": {
+                "name": "Telegraf-Ausgabe {output} – Metriken verworfen gesamt"
+            },
+            "internal_write_metrics_filtered_total": {
+                "name": "Telegraf-Ausgabe {output} – Metriken gefiltert gesamt"
+            },
+            "internal_write_errors_total": {
+                "name": "Telegraf-Ausgabe {output} – Fehler gesamt"
+            },
+            "internal_write_time": {
+                "name": "Telegraf-Ausgabe {output} – Schreibdauer"
+            },
+            "internal_write_buffer_size": {
+                "name": "Telegraf-Ausgabe {output} – Puffergröße"
+            },
+            "maintenance_pending": {
+                "name": "Wartung Ausstehende Anfragen"
+            },
+            "maintenance_running": {
+                "name": "Wartung Laufende Anfragen"
+            },
+            "maintenance_scheduled": {
+                "name": "Wartung Geplante Anfragen"
+            },
+            "maintenance_failed": {
+                "name": "Wartung Fehlgeschlagene Anfragen"
+            },
+            "maintenance_completed": {
+                "name": "Wartung Abgeschlossene Anfragen"
+            },
+            "maintenance_in_maintenance_duration": {
+                "name": "Wartungsdauer"
+            },
+            "maintenance_last_run_exec_duration": {
+                "name": "Wartung Dauer der letzten Ausführung"
+            },
+            "maintenance_last_run_prepare_duration": {
+                "name": "Wartung Dauer der letzten Vorbereitung"
+            },
+            "maintenance_last_run_age": {
+                "name": "Zeit seit letztem Wartungslauf"
+            },
+            "maintenance_longest_in_queue": {
+                "name": "Wartung längste Wartezeit"
+            },
+            "maintenance_running_for": {
+                "name": "Wartung Anfrage läuft seit"
+            },
+            "maintenance_next_due": {
+                "name": "Wartung nächste Anfrage fällig"
+            },
+            "maintenance_highest_retry": {
+                "name": "Wartung höchste Wiederholungszahl"
+            }
+        },
+        "binary_sensor": {
+            "unit_active": {
+                "name": "Unit {unit} – Aktiv"
+            },
+            "unit_problem": {
+                "name": "Unit {unit} – Problem"
+            },
+            "wg_up": {
+                "name": "WireGuard {interface} – Metrik-Erfassung"
+            },
+            "wg_peer_recent_handshake": {
+                "name": "WireGuard-Peer {peer} – Aktueller Handshake"
+            },
+            "wg_peer_has_handshake": {
+                "name": "WireGuard-Peer {peer} – Handshake jemals erfolgt"
+            },
+            "fail2ban_up": {
+                "name": "Fail2ban {jail} – Status erfasst"
+            },
+            "haproxy_up": {
+                "name": "HAProxy {server} – Erreichbar"
+            },
+            "rspamd_up": {
+                "name": "Rspamd läuft"
+            },
+            "clamav_up": {
+                "name": "ClamAV läuft"
+            },
+            "clamav_version_query_ok": {
+                "name": "ClamAV-Versionsabfrage"
             }
         }
     },
@@ -192,10 +923,12 @@
                 "data": {
                     "resources": "Zu überwachenden Ressourcen",
                     "metrics": "Zu sammelnden Metriken",
-                    "scan_interval": "Scan-Intervall [s]"
+                    "scan_interval": "Scan-Intervall [s]",
+                    "telegraf_resources": "Ressourcen umfangreicher Gruppen"
                 },
                 "data_description": {
-                    "metrics": "Hinweis: Die Auswahl wird für alle Resourcen übernommen."
+                    "metrics": "Hinweis: Die Auswahl wird für alle Resourcen übernommen.",
+                    "telegraf_resources": "Nur für die ausgewählten Systemd-Units, Plugin-Instanzen, Laufwerke, Schnittstellen und Datenbanken werden Entitäten angelegt."
                 }
             }
         }
@@ -226,7 +959,24 @@
                 "fail2ban_banned": "Fail2ban – Aktuell gesperrt",
                 "fail2ban_failed": "Fail2ban – Aktuell fehlgeschlagen",
                 "fail2ban_total_banned": "Fail2ban – Aktuell gesperrt (gesamt)",
-                "fail2ban_total_failed": "Fail2ban – Aktuell fehlgeschlagen (gesamt)"
+                "fail2ban_total_failed": "Fail2ban – Aktuell fehlgeschlagen (gesamt)",
+                "telegraf_host": "Host-Details (CPU, Speicher, Swap, Connection-Tracking)",
+                "telegraf_psi": "Pressure Stall Information",
+                "telegraf_network": "Netzwerkschnittstellen-Zähler",
+                "telegraf_diskio": "Laufwerks-I/O",
+                "telegraf_systemd": "Systemd-Units",
+                "telegraf_systemd_accounting": "Systemd-Ressourcenabrechnung",
+                "telegraf_wireguard": "WireGuard",
+                "telegraf_fail2ban": "Fail2ban-Zähler und Status",
+                "telegraf_postfix": "Postfix-Warteschlangen",
+                "telegraf_postgresql": "PostgreSQL-Datenbanken",
+                "telegraf_redis": "Redis-Instanzen",
+                "telegraf_nginx": "nginx",
+                "telegraf_haproxy": "HAProxy",
+                "telegraf_rspamd": "Rspamd",
+                "telegraf_clamav": "ClamAV",
+                "telegraf_internal": "Telegraf-Selbstüberwachung",
+                "telegraf_maintenance": "Wartungsanfragen"
             }
         }
     }

@@ -154,3 +154,35 @@ async def test_only_selected_and_available_metrics_create_sensors(
         f"{HOST}_alpha_load_average_1m",
         f"{HOST}_beta_load_average_1m",
     }
+
+
+async def test_extended_groups_create_entities_with_registry_defaults(
+    hass: HomeAssistant,
+) -> None:
+    """Selected groups create entities; optional ones are disabled by default."""
+    text = load_fixture("telegraf_extended.prom")
+    entry = _entry(["cpu_usage_pct", "telegraf_redis", "telegraf_rspamd"])
+    entry.add_to_hass(hass)
+    with patch(CLOCK, FakeClock()), patch(REQUEST, return_value=(text, CONTENT_TYPE)):
+        await hass.config_entries.async_setup(entry.entry_id)
+        await hass.async_block_till_done()
+        assert entry.state is ConfigEntryState.LOADED
+        registry = er.async_get(hass)
+        entries = er.async_entries_for_config_entry(registry, entry.entry_id)
+        by_unique_id = {e.unique_id: e for e in entries}
+        prefix = f"{HOST}_sweh00_"
+        # The legacy entity keeps its identity next to the new ones
+        assert f"{prefix}cpu_usage_pct" in by_unique_id
+        tcp = "tcp:127.0.0.1:6379"
+        assert by_unique_id[f"{prefix}redis_clients_{tcp}"].disabled_by is None
+        optional = by_unique_id[f"{prefix}redis_blocked_clients_{tcp}"]
+        assert optional.disabled_by is er.RegistryEntryDisabler.INTEGRATION
+        # Nothing of groups which were not selected
+        assert not any(
+            "_pg_" in e.unique_id or "_unit_" in e.unique_id for e in entries
+        )
+        # Binary sensors exist, Rspamd is up and values are available
+        up = registry.async_get_entity_id("binary_sensor", DOMAIN, f"{prefix}rspamd_up")
+        assert up
+        assert hass.states.get(up).state == "on"
+        assert _state(hass, f"{prefix}rspamd_version").state == "4.0.1"

@@ -23,13 +23,14 @@ from .client import (
     OpenMetricsClient,
     RequestError,
 )
-from .const import CONF_RESOURCES, DOMAIN
+from .const import CONF_METRICS, CONF_RESOURCES, CONF_TELEGRAF_RESOURCES, DOMAIN
 from .coordinator import OpenMetricsDataUpdateCoordinator
 from .entity_manager import OpenMetricsEntityManager
 
 _LOGGER = logging.getLogger(__name__)
 
 PLATFORMS: list[Platform] = [
+    Platform.BINARY_SENSOR,
     Platform.SENSOR,
     Platform.UPDATE,
 ]
@@ -62,6 +63,9 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
             },
             update_interval=int(entry.data[CONF_SCAN_INTERVAL]),
         )
+        coordinator.set_metrics(entry.data[CONF_METRICS])
+        selection = entry.data.get(CONF_TELEGRAF_RESOURCES)
+        coordinator.set_resources(None if selection is None else frozenset(selection))
         # Create entity manager
         entity_manager = OpenMetricsEntityManager(hass, entry)
         # Get the host name from the URL

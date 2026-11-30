@@ -20,7 +20,7 @@ from custom_components.openmetrics.const import (
 )
 from custom_components.openmetrics.sensor import create_resource_sensors
 
-from .helpers import get_metadata
+from .helpers import get_metadata, legacy_metrics
 
 # Detection of the provider needs some additional host level families
 BASE = (
@@ -285,7 +285,7 @@ def test_minimal_configuration_offers_only_network_metrics():
         'net_bytes_sent{host="a",interface="eth0"} 1\n'
     )
     metadata = get_metadata(text)
-    assert metadata.available_metrics == [
+    assert legacy_metrics(metadata.available_metrics) == [
         METRIC_NETWORK_RECEIVE_BYTES,
         METRIC_NETWORK_TRANSMIT_BYTES,
     ]

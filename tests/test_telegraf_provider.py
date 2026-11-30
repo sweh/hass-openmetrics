@@ -30,7 +30,7 @@ from custom_components.openmetrics.const import (
 from custom_components.openmetrics.metrics.processor import OpenMetricsProcessor
 from custom_components.openmetrics.providers.telegraf import TelegrafProvider
 
-from .helpers import get_metadata, poll, remove_samples, set_value
+from .helpers import get_metadata, legacy_metrics, poll, remove_samples, set_value
 
 CLOCK = "custom_components.openmetrics.providers.telegraf.monotonic"
 HOST = "sweh00"
@@ -121,9 +121,9 @@ def test_available_metrics(sweh00):
         METRIC_LOAD_AVERAGE_5M,
         METRIC_LOAD_AVERAGE_15M,
     }
-    assert set(metadata.available_metrics) == expected
-    assert len(metadata.available_metrics) == len(expected)
-    assert metadata.resources[HOST].available_metrics == expected
+    assert set(legacy_metrics(metadata.available_metrics)) == expected
+    assert len(legacy_metrics(metadata.available_metrics)) == len(expected)
+    assert set(legacy_metrics(metadata.resources[HOST].available_metrics)) == expected
 
 
 def test_only_available_metrics_are_offered(sweh00):

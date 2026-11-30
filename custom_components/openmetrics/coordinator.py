@@ -45,6 +45,17 @@ class OpenMetricsDataUpdateCoordinator(DataUpdateCoordinator):
         self._client = client
         self.resources = resources
         self.network_interfaces = None
+        # Selected resources of high-cardinality scopes (None: default policy)
+        self.selected_resources: frozenset[str] | None = None
+
+    def set_metrics(self, metrics: list[str]) -> None:
+        """Set the selected metrics of the client."""
+        self._client.set_metrics(metrics)
+
+    def set_resources(self, selection: frozenset[str] | None) -> None:
+        """Set the selected resources of high-cardinality scopes."""
+        self.selected_resources = selection
+        self._client.set_resources(selection)
 
     async def _async_update_data(self):
         """Fetch OpenMetrics data.

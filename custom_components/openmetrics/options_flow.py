@@ -22,11 +22,16 @@ from homeassistant.helpers.selector import (
 )
 
 from .client import CannotConnectError, InvalidAuthError, OpenMetricsClient
-from .const import CONF_METRICS, CONF_RESOURCES, DOMAIN
+from .const import CONF_METRICS, CONF_RESOURCES, CONF_TELEGRAF_RESOURCES, DOMAIN
 from .coordinator import OpenMetricsDataUpdateCoordinator
 from .entity_manager import OpenMetricsEntityManager
 from .metrics.data import MetadataData
 from .metrics.processor import MetricsError, ResourcesError
+from .telegraf_entities import (
+    resource_field,
+    resource_selector,
+    selectable_resources,
+)
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -81,17 +86,38 @@ class OpenMetricsOptionsFlowHandler(OptionsFlow):
         configured_resources = self.config_entry.data[CONF_RESOURCES]
         configured_metrics = list(dict.fromkeys(self.config_entry.data[CONF_METRICS]))
         configured_scan_interval = self.config_entry.data[CONF_SCAN_INTERVAL]
+        stored_selection = self.config_entry.data.get(CONF_TELEGRAF_RESOURCES)
+        configured_selection = stored_selection
         # Process user input if available
         if user_input is not None:
+            saved = touched = False
             try:
                 # Validate input
                 config_input = self._validate_input(user_input)
                 # Get metadata for entity operations
                 self.metadata = await self.client.get_metadata()
+                touched = True
                 # Update resources and metrics using entity manager
                 await self.entity_manager.update_resources(
                     config_input[CONF_RESOURCES], self.metadata
                 )
+                options, _ = selectable_resources(self.metadata.resources.values())
+                selection = None
+                if options and CONF_TELEGRAF_RESOURCES in user_input:
+                    # Selected resources which are currently not exposed are kept;
+                    # without a stored selection the default of the known ones
+                    previous = stored_selection
+                    if previous is None:
+                        _, previous = selectable_resources(
+                            self.entity_manager.coordinator.resources.values()
+                        )
+                    selection = sorted(
+                        {t for t in user_input[CONF_TELEGRAF_RESOURCES] if t in options}
+                        | {t for t in previous if t not in options}
+                    )
+                    await self.entity_manager.update_resource_selection(
+                        frozenset(selection), self.metadata
+                    )
                 await self.entity_manager.update_metrics(config_input[CONF_METRICS])
                 # Update scan interval
                 self._update_scan_interval(config_input[CONF_SCAN_INTERVAL])
@@ -100,10 +126,13 @@ class OpenMetricsOptionsFlowHandler(OptionsFlow):
                 data[CONF_RESOURCES] = config_input[CONF_RESOURCES]
                 data[CONF_METRICS] = list(dict.fromkeys(config_input[CONF_METRICS]))
                 data[CONF_SCAN_INTERVAL] = config_input[CONF_SCAN_INTERVAL]
+                if selection is not None:
+                    data[CONF_TELEGRAF_RESOURCES] = selection
                 # Update entry
                 self.hass.config_entries.async_update_entry(
                     self.config_entry, data=data, options=self.config_entry.options
                 )
+                saved = True
                 return self.async_create_entry(title=None, data={})
             except ResourcesError as e:
                 _LOGGER.error("Resources error: %s", str(e))
@@ -118,15 +147,26 @@ class OpenMetricsOptionsFlowHandler(OptionsFlow):
                 _LOGGER.exception("Unexpected exception")
                 errors["base"] = "unknown"
             finally:
+                if touched and not saved:
+                    await self._restore_previous_state()
                 # Update configured values for form display in case of errors
                 configured_resources = user_input[CONF_RESOURCES]
                 configured_metrics = user_input[CONF_METRICS]
                 configured_scan_interval = user_input[CONF_SCAN_INTERVAL]
+                configured_selection = user_input.get(
+                    CONF_TELEGRAF_RESOURCES, configured_selection
+                )
         # Get available options for the form
         available_resources = []
         available_metrics = []
+        resource_options: dict[str, str] = {}
         try:
             self.metadata = await self.client.get_metadata()
+            resource_options, default_selection = selectable_resources(
+                self.metadata.resources.values()
+            )
+            if configured_selection is None:
+                configured_selection = default_selection
             available_resources = self._get_available_resources()
             available_metrics = self.metadata.available_metrics
         except CannotConnectError as e:
@@ -179,12 +219,34 @@ class OpenMetricsOptionsFlowHandler(OptionsFlow):
             },
             extra=vol.ALLOW_EXTRA,
         )
+        if resource_options:
+            data_schema = data_schema.extend(
+                {
+                    resource_field(configured_selection or []): resource_selector(
+                        resource_options
+                    )
+                }
+            )
         # Show form
         return self.async_show_form(
             step_id="init",
             data_schema=data_schema,
             errors=errors,
         )
+
+    async def _restore_previous_state(self) -> None:
+        """Restore coordinator and entity registry to the persisted options."""
+        stored = self.config_entry.data.get(CONF_TELEGRAF_RESOURCES)
+        selection = None if stored is None else frozenset(stored)
+        try:
+            self.entity_manager.coordinator.set_metrics(
+                list(self.config_entry.data[CONF_METRICS])
+            )
+            await self.entity_manager.update_resource_selection(
+                selection, self.metadata
+            )
+        except Exception:
+            _LOGGER.exception("Failed to restore the previous options")
 
     def _validate_input(self, data: dict[str, Any]) -> dict[str, Any]:
         """Process user input and validate it."""

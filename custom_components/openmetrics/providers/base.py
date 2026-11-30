@@ -106,6 +106,12 @@ class MetricsProvider(ABC):
         """Return collected metadata."""
         return self._metadata
 
+    def set_metrics(self, metrics: list[str]) -> None:
+        """Set the selected metrics (providers may skip unselected metric groups)."""
+
+    def set_resources(self, selection: frozenset[str] | None) -> None:
+        """Set the selected resources of high-cardinality scopes."""
+
     def get_metric_filters(self) -> list[MetricFilter]:
         """Return metric filters."""
         return self.metric_filters

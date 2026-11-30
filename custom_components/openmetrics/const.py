@@ -3,6 +3,7 @@
 DOMAIN = "openmetrics"
 
 CONF_RESOURCES = "resources"
+CONF_TELEGRAF_RESOURCES = "telegraf_resources"
 CONF_METRICS = "metrics"
 
 CONTENT_TYPE_OPENMETRICS = "application/openmetrics-text"

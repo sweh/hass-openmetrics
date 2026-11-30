@@ -4,6 +4,7 @@ import re
 from pathlib import Path
 
 from custom_components.openmetrics.metrics.processor import OpenMetricsProcessor
+from custom_components.openmetrics.providers.telegraf_catalog import GROUPS
 
 FIXTURE_DIR = Path(__file__).parent / "fixtures"
 CONTENT_TYPE = "text/plain; version=0.0.4; charset=utf-8"
@@ -56,3 +57,8 @@ def remove_samples(text: str, name: str) -> str:
         for line in text.splitlines()
         if not re.match(rf"^(# (HELP|TYPE) )?{name}[{{ ]", line)
     )
+
+
+def legacy_metrics(metrics) -> list:
+    """Return the metrics without the (additive) Telegraf metric groups."""
+    return [metric for metric in metrics if metric not in GROUPS]

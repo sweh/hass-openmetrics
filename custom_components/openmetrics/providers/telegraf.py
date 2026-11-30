@@ -41,6 +41,8 @@ from ..metrics import MetricFilter
 from ..metrics.data import ProviderInfoData, ResourceInfoData
 from ..unit_converters import convert_data_size, get_appropriate_unit
 from .base import MetricsProvider
+from .telegraf_catalog import GROUP_ORDER, canonical_family, family_def
+from .telegraf_extended import UNAVAILABLE_KEY, ExtendedEngine
 
 # Metrics
 TELEGRAF_CPU_USAGE_IDLE = "cpu_usage_idle"
@@ -66,6 +68,7 @@ TELEGRAF_NET_BYTES_SENT = "net_bytes_sent"
 TELEGRAF_SYSTEM_UPTIME = "system_uptime"
 TELEGRAF_FAIL2BAN_BANNED = "fail2ban_banned"
 TELEGRAF_FAIL2BAN_FAILED = "fail2ban_failed"
+TELEGRAF_FAIL2BAN_UP = "fail2ban_up"
 # Labels
 TELEGRAF_HOST_LABEL = "host"
 TELEGRAF_CPU_LABEL = "cpu"
@@ -244,6 +247,7 @@ class TelegrafProvider(MetricsProvider):
         for name in FAMILY_LABELS
         if name not in DETECTION_ONLY_FAMILIES
     ]
+    _LEGACY_EXTRACTED = frozenset(FAMILY_LABELS) - frozenset(DETECTION_ONLY_FAMILIES)
 
     def __init__(self):
         """Initialize Telegraf provider."""
@@ -251,6 +255,18 @@ class TelegrafProvider(MetricsProvider):
         self.provider_filters: list[MetricFilter] = []
         # Telegraf families seen per host during metadata extraction
         self._host_families: dict[str, _HostFamilies] = {}
+        # Extended metrics (declarative catalog, enabled per metric group)
+        self._engine = ExtendedEngine(self._LEGACY_EXTRACTED)
+        self.metric_filters = [*type(self).metric_filters, self._engine.filter]
+        self._available_metrics: list[str] = []
+
+    def set_metrics(self, metrics: list[str]) -> None:
+        """Enable the extended metric groups among the selected metrics."""
+        self._engine.set_groups(set(metrics))
+
+    def set_resources(self, selection: frozenset[str] | None) -> None:
+        """Only evaluate the selected resources of high-cardinality scopes."""
+        self._engine.set_selection(selection)
 
     # Detection and metadata
     def matches_families(self, families: list[Metric]) -> bool:
@@ -282,7 +298,8 @@ class TelegrafProvider(MetricsProvider):
         """Extract provider information (Telegraf does not expose any)."""
 
     def extract_resource_info(self, family: Metric, resources: dict):
-        """Extract hosts, filesystems and network interfaces."""
+        """Extract hosts, filesystems, network interfaces and extended resources."""
+        self._engine.register(family, resources)
         required = FAMILY_LABELS.get(family.name)
         if required is None:
             return
@@ -438,6 +455,7 @@ class TelegrafProvider(MetricsProvider):
 
     def collect_supported_metric(self, family: Metric, available_metrics: list[str]):
         """Collect supported metrics, evaluated independently for each host."""
+        self._available_metrics = available_metrics
         self._update_supported_metrics(available_metrics)
 
     def post_process_resources(self, resources: dict) -> dict[str, ResourceInfoData]:
@@ -457,6 +475,11 @@ class TelegrafProvider(MetricsProvider):
                 jail: self._jail_metrics(jail_families)
                 for jail, jail_families in families.jails.items()
             }
+        found = self._engine.finish(resources)
+        if found:
+            self._available_metrics.extend(
+                group for group in GROUP_ORDER if group in found
+            )
         # Reset state to start with a clean state on next metadata extraction
         self._host_families = {}
         return resources
@@ -466,12 +489,17 @@ class TelegrafProvider(MetricsProvider):
         """Return metric key, preserving Telegraf names ending with '_total'."""
         if sample_name in FAMILY_LABELS:
             return sample_name
+        extended = canonical_family(sample_name)
+        if extended is not None:
+            return extended
         # Counters are munged by the parser to end with "_total"
         stripped = sample_name.removesuffix("_total")
         return stripped if stripped in FAMILY_LABELS else sample_name
 
     def prepare_metric_value(self, metric_key: str, sample: Sample) -> float | dict:
         """Override: Collect metric value."""
+        if metric_key not in FAMILY_LABELS and family_def(metric_key):
+            return self._engine.sample_value(metric_key, sample)
         if metric_key.startswith("cpu_"):
             return {sample.labels[TELEGRAF_CPU_LABEL]: sample.value}
         if metric_key.startswith("disk_"):
@@ -487,6 +515,7 @@ class TelegrafProvider(MetricsProvider):
         for resource in list(self._previous_metrics):
             if resource not in metrics:
                 del self._previous_metrics[resource]
+        self._engine.forget(set(metrics))
 
     def _calculate_resource_metrics(
         self, resource: str, metrics: dict, update_interval: int
@@ -498,6 +527,15 @@ class TelegrafProvider(MetricsProvider):
         sensor_metrics.update(self._calculate_swap_usage(resource, metrics))
         sensor_metrics.update(self._calculate_load_average(resource, metrics))
         sensor_metrics.update(self._calculate_fail2ban(resource, metrics))
+        extended = self._engine.calculate(
+            resource, metrics, monotonic(), dt_util.utcnow()
+        )
+        unavailable = sensor_metrics.get(UNAVAILABLE_KEY, set()) | extended.pop(
+            UNAVAILABLE_KEY, set()
+        )
+        sensor_metrics.update(extended)
+        if unavailable:
+            sensor_metrics[UNAVAILABLE_KEY] = unavailable
         return sensor_metrics
 
     def _calculate_cpu_usage(
@@ -691,6 +729,14 @@ class TelegrafProvider(MetricsProvider):
             for key in (TELEGRAF_FAIL2BAN_BANNED, TELEGRAF_FAIL2BAN_FAILED)
         }
         jails = {jail for per_jail in values.values() for jail in per_jail}
+        up = metrics.get(TELEGRAF_FAIL2BAN_UP)
+        # Cached values of jails which are not collected are not available
+        down = {
+            jail
+            for jail, raw in (up.items() if isinstance(up, dict) else ())
+            if _number(raw) == 0
+        }
+        unavailable: set[str] = set()
         for source_key, metric_key in (
             (TELEGRAF_FAIL2BAN_BANNED, METRIC_FAIL2BAN_BANNED),
             (TELEGRAF_FAIL2BAN_FAILED, METRIC_FAIL2BAN_FAILED),
@@ -699,7 +745,13 @@ class TelegrafProvider(MetricsProvider):
             for jail, count in counts.items():
                 if count is not None:
                     sensor_metrics[f"{metric_key}_{jail}"] = count
+                    if jail in down:
+                        unavailable.add(f"{metric_key}_{jail}")
             valid = [count for count in counts.values() if count is not None]
             if valid and len(valid) == len(counts):
                 sensor_metrics[FAIL2BAN_TOTALS[metric_key]] = sum(valid)
+                if down & set(counts):
+                    unavailable.add(FAIL2BAN_TOTALS[metric_key])
+        if unavailable:
+            sensor_metrics[UNAVAILABLE_KEY] = unavailable
         return sensor_metrics

@@ -91,6 +91,14 @@ class OpenMetricsClient:
         families = self.processor.parse_data(response_text, content_type)
         return self.processor.extract_metadata(families)
 
+    def set_metrics(self, metrics: list[str]) -> None:
+        """Set the selected metrics."""
+        self.processor.set_metrics(metrics)
+
+    def set_resources(self, selection: frozenset[str] | None) -> None:
+        """Set the selected resources."""
+        self.processor.set_resources(selection)
+
     async def get_metrics(self, resources: list[str]) -> dict:
         """Get metrics from a metrics provider."""
         response_text, content_type = await self._async_request_data()

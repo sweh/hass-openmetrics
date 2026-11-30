@@ -132,6 +132,14 @@ class OpenMetricsProcessor:
             available_metrics=available_metrics,
         )
 
+    def set_metrics(self, metrics: list[str]) -> None:
+        """Set the selected metrics."""
+        self._provider.set_metrics(metrics)
+
+    def set_resources(self, selection: frozenset[str] | None) -> None:
+        """Set the selected resources."""
+        self._provider.set_resources(selection)
+
     def extract_metrics(self, families: list[Metric], resources: list[str]) -> dict:
         """Extract metrics for specified resources."""
         extracted_metrics = {}

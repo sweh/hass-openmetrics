@@ -44,6 +44,7 @@ from .helpers import (
     CONTENT_TYPE,
     FakeClock,
     get_metadata,
+    legacy_metrics,
     load_fixture,
     poll,
     remove_samples,
@@ -136,8 +137,8 @@ def test_discovers_jails_dynamically(fail2ban):
     assert resource.jail_metrics == {
         jail: {METRIC_FAIL2BAN_BANNED, METRIC_FAIL2BAN_FAILED} for jail in JAILS
     }
-    assert resource.available_metrics == set(ALL)
-    assert metadata.available_metrics == ALL
+    assert set(legacy_metrics(resource.available_metrics)) == set(ALL)
+    assert legacy_metrics(metadata.available_metrics) == ALL
     # Without network or filesystem metrics there are no such resources
     assert resource.network_interfaces is None
     assert resource.filesystems is None
@@ -398,7 +399,9 @@ def test_existing_telegraf_metrics_are_unchanged(sweh00, fail2ban):
     fail2ban_keys = {k for k in after if k.startswith("fail2ban_")}
     assert fail2ban_keys
     assert {k: v for k, v in after.items() if k not in fail2ban_keys} == before
-    assert combined_metadata.available_metrics == metadata.available_metrics | set(ALL)
+    assert set(legacy_metrics(combined_metadata.available_metrics)) == set(
+        legacy_metrics(metadata.available_metrics)
+    ) | set(ALL)
     assert combined_metadata.network_interfaces == metadata.network_interfaces
     assert combined_metadata.filesystems == metadata.filesystems
     assert combined_metadata.jails == JAILS
