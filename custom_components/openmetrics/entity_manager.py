@@ -15,6 +15,7 @@ from homeassistant.helpers.entity_platform import EntityPlatform
 from .binary_sensor import create_resource_binary_sensors
 from .const import CONF_METRICS, CONF_RESOURCES, DOMAIN
 from .coordinator import OpenMetricsDataUpdateCoordinator
+from .entity import device_info_attr
 from .metrics.data import MetadataData
 from .providers.telegraf_catalog import SPECS_OF_GROUP
 from .sensor import create_resource_sensors
@@ -256,12 +257,12 @@ class OpenMetricsEntityManager:
         device_info = (sensors or updates or binary_sensors)[0].device_info
         device_entry = device_registry.async_get_or_create(
             config_entry_id=self.config_entry.entry_id,
-            name=device_info.get("name"),
-            model=device_info.get("model"),
-            identifiers=device_info.get("identifiers"),
-            entry_type=device_info.get("entry_type"),
-            manufacturer=device_info.get("manufacturer"),
-            sw_version=device_info.get("sw_version"),
+            name=device_info_attr(device_info, "name"),
+            model=device_info_attr(device_info, "model"),
+            identifiers=device_info_attr(device_info, "identifiers"),
+            entry_type=device_info_attr(device_info, "entry_type"),
+            manufacturer=device_info_attr(device_info, "manufacturer"),
+            sw_version=device_info_attr(device_info, "sw_version"),
         )
         # Link entities to device
         for sensor in sensors:

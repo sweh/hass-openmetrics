@@ -1,7 +1,7 @@
 """Base entity handling for OpenMetrics integration."""
 
 from collections.abc import Callable
-from typing import TypeVar
+from typing import Any, TypeVar
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
@@ -13,6 +13,11 @@ from homeassistant.helpers.update_coordinator import (
     DataUpdateCoordinator,
 )
 
+try:
+    from homeassistant.helpers.typing import Undefined
+except ImportError:  # Home Assistant before 2026.12
+    from homeassistant.helpers.typing import UNDEFINED as Undefined
+
 from .const import (
     DOMAIN,
     RESOURCE_TYPE_CONTAINER,
@@ -23,40 +28,47 @@ from .metrics.data import ResourceInfoData
 T = TypeVar("T", bound=Entity)
 
 
+def device_info_attr(device_info: DeviceInfo, name: str) -> Any:
+    """Return a DeviceInfo attribute, or None if it is unset or undefined.
+
+    Newer Home Assistant versions expose DeviceInfo as an object with attributes
+    (unset ones are UNDEFINED) and deprecate its mapping interface, which is
+    very slow. Older versions use a TypedDict, i.e. a plain dict.
+    """
+    if isinstance(device_info, dict):
+        value = device_info.get(name)
+    else:
+        value = getattr(device_info, name, None)
+    return None if value is Undefined else value
+
+
 def create_device_info(
     unique_id: str,
     resource: ResourceInfoData,
     via_device: tuple[str, str] | None = None,
 ) -> DeviceInfo:
     """Create a device info object for a resource."""
-    # Create device info object with the minimal required fields (-> Generic provider)
-    device_info = DeviceInfo(
-        name=resource.name,
-        identifiers={(DOMAIN, unique_id)},
-    )
-    # Set model if provided
+    # Minimal required fields (-> Generic provider)
+    fields: dict[str, Any] = {
+        "name": resource.name,
+        "identifiers": {(DOMAIN, unique_id)},
+    }
     if resource.model:
-        device_info["model"] = resource.model
-    # Set serial number if provided
+        fields["model"] = resource.model
     if resource.serial_number:
-        device_info["serial_number"] = resource.serial_number
-    # Set via_device if provided
+        fields["serial_number"] = resource.serial_number
     if via_device:
-        device_info["via_device"] = via_device
+        fields["via_device"] = via_device
     # Set resource type related attributes
     if resource.type == RESOURCE_TYPE_CONTAINER:
-        # Set software version
-        device_info["sw_version"] = resource.version
-        # Set entry type
-        device_info["entry_type"] = DeviceEntryType.SERVICE
+        fields["sw_version"] = resource.version
+        fields["entry_type"] = DeviceEntryType.SERVICE
     elif resource.type == RESOURCE_TYPE_NODE:
-        # Set software version
         if resource.software and resource.version:
-            device_info["sw_version"] = f"{resource.software} {resource.version}"
+            fields["sw_version"] = f"{resource.software} {resource.version}"
         else:
-            device_info["sw_version"] = resource.software
-    # Return the device info object
-    return device_info
+            fields["sw_version"] = resource.software
+    return DeviceInfo(**fields)
 
 
 class OpenMetricsBaseEntity(CoordinatorEntity):
@@ -73,7 +85,7 @@ class OpenMetricsBaseEntity(CoordinatorEntity):
         """Initialize the entity."""
         super().__init__(coordinator)
         self.device_info = device_info
-        identifier = next(iter(device_info.get("identifiers", {})))
+        identifier = next(iter(device_info_attr(device_info, "identifiers") or ()))
         self._attr_unique_id = f"{identifier[1]}_{self.entity_description.key}"
 
     @property

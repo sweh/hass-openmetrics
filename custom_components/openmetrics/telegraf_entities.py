@@ -23,7 +23,7 @@ from homeassistant.helpers.typing import StateType
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator
 
 from .const import CONF_TELEGRAF_RESOURCES
-from .entity import OpenMetricsBaseEntity, create_device_info
+from .entity import OpenMetricsBaseEntity, create_device_info, device_info_attr
 from .metrics.data import ResourceInfoData
 from .providers.telegraf_catalog import (
     BINARY_SENSOR,
@@ -92,7 +92,7 @@ class _TelegrafEntity(OpenMetricsBaseEntity):
         return f"{key}_{self.identity}" if self.identity else key
 
     def _resource_data(self) -> dict | None:
-        resource = self.device_info.get("name")
+        resource = device_info_attr(self.device_info, "name")
         if not resource or not self.coordinator.data:
             return None
         return self.coordinator.data.get(resource)

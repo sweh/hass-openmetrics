@@ -53,7 +53,12 @@ from .const import (
     PROPERTY_SWAP_SIZE,
 )
 from .coordinator import OpenMetricsDataUpdateCoordinator
-from .entity import OpenMetricsBaseEntity, async_setup_entities, create_device_info
+from .entity import (
+    OpenMetricsBaseEntity,
+    async_setup_entities,
+    create_device_info,
+    device_info_attr,
+)
 from .metrics.data import ResourceInfoData
 from .providers.node_exporter import (
     METRIC_VIRTUAL_RESOURCE_STATUS,
@@ -430,7 +435,7 @@ class OpenMetricsSensor(OpenMetricsBaseEntity, SensorEntity):
         """Return False if the source of the value is known not to be collected."""
         if not super().available:
             return False
-        resource = self.device_info.get("name")
+        resource = device_info_attr(self.device_info, "name")
         if not resource or not self.coordinator.data:
             return True
         key = self.entity_description.key
@@ -445,7 +450,7 @@ class OpenMetricsSensor(OpenMetricsBaseEntity, SensorEntity):
         """Return the state of the sensor."""
         if not self.coordinator.data:
             return None
-        resource = self.device_info.get("name")
+        resource = device_info_attr(self.device_info, "name")
         if not resource:
             return None
         if METRIC_DEVICE_NAME in self.entity_description.key:
@@ -466,25 +471,30 @@ class OpenMetricsSensor(OpenMetricsBaseEntity, SensorEntity):
                 properties = {}
                 # Model
                 properties[PROPERTY_DEVICE_MODEL] = (
-                    self.device_info.get("model") or "n/a"
+                    device_info_attr(self.device_info, "model") or "n/a"
                 )
                 # Software
-                if self.device_info.get("entry_type") == DeviceEntryType.SERVICE:
-                    software = self.device_info.get("name")
-                    if software and self.device_info.get("sw_version"):
-                        software += f" {self.device_info.get('sw_version')}"
+                if (
+                    device_info_attr(self.device_info, "entry_type")
+                    == DeviceEntryType.SERVICE
+                ):
+                    software = device_info_attr(self.device_info, "name")
+                    if software and device_info_attr(self.device_info, "sw_version"):
+                        software += (
+                            f" {device_info_attr(self.device_info, 'sw_version')}"
+                        )
                 else:
-                    software = self.device_info.get("sw_version")
+                    software = device_info_attr(self.device_info, "sw_version")
                 properties[PROPERTY_DEVICE_SOFTWARE] = software or "n/a"
                 # Serial number
                 properties[PROPERTY_DEVICE_SERIAL] = (
-                    self.device_info.get("serial_number") or "n/a"
+                    device_info_attr(self.device_info, "serial_number") or "n/a"
                 )
                 # Return the properties
                 return properties
 
             # Get the resource data
-            resource = self.device_info.get("name")
+            resource = device_info_attr(self.device_info, "name")
             if resource and self.coordinator.data:
                 resource_data = self.coordinator.data.get(resource, {})
                 if not resource_data:
