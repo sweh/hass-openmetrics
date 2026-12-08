@@ -46,7 +46,40 @@ def _is_character_escaped(s: str, charpos: int) -> bool:
     return num_bslashes % 2 == 1
 
 
+def _parse_simple_labels(labels_string: str) -> dict[str, str] | None:
+    """Parse well-formed labels quickly, None if the slow parser is required.
+
+    Without backslashes a value cannot contain a quote, so the string is a
+    sequence of name="value" pairs which is split at the quotes.
+    """
+    if "\\" in labels_string:
+        return None
+    parts = labels_string.split('"')
+    count = len(parts)
+    if count % 2 == 0 or count < 3:
+        return None
+    labels: dict[str, str] = {}
+    for index in range(0, count - 1, 2):
+        name = parts[index].strip()
+        if index:
+            if name[:1] != ",":
+                return None
+            name = name[1:].lstrip()
+        if name[-1:] != "=":
+            return None
+        name = name[:-1].rstrip()
+        if not name or "=" in name or "," in name or " " in name or "\t" in name:
+            return None
+        labels[name] = parts[index + 1]
+    if parts[-1].strip() not in ("", ","):
+        return None
+    return labels
+
+
 def _parse_labels(labels_string: str) -> dict[str, str]:
+    simple = _parse_simple_labels(labels_string)
+    if simple is not None:
+        return simple
     labels: dict[str, str] = {}
     # Return if we don't have valid labels
     if "=" not in labels_string:
