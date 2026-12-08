@@ -25,7 +25,7 @@ UNIQUE_ID = f"{HOST}_nas_memory_usage_pct"
 
 async def _poll(hass: HomeAssistant, seconds: int) -> None:
     async_fire_time_changed(hass, dt_util.utcnow() + timedelta(seconds=seconds))
-    await hass.async_block_till_done()
+    await hass.async_block_till_done(wait_background_tasks=True)
 
 
 def _state(hass: HomeAssistant, unique_id: str) -> str:
@@ -52,7 +52,7 @@ async def test_node_exporter_failure_and_recovery(hass: HomeAssistant, error, ca
     entry.add_to_hass(hass)
     with patch(REQUEST, return_value=(text, CONTENT_TYPE)) as request:
         await hass.config_entries.async_setup(entry.entry_id)
-        await hass.async_block_till_done()
+        await hass.async_block_till_done(wait_background_tasks=True)
         assert entry.state is ConfigEntryState.LOADED
         # Metadata request and initial refresh
         assert request.call_count == 2
@@ -90,7 +90,7 @@ async def test_unexpected_errors_are_logged_with_traceback(hass: HomeAssistant, 
     entry.add_to_hass(hass)
     with patch(REQUEST, return_value=(text, CONTENT_TYPE)) as request:
         await hass.config_entries.async_setup(entry.entry_id)
-        await hass.async_block_till_done()
+        await hass.async_block_till_done(wait_background_tasks=True)
         request.side_effect = RuntimeError("programming error")
         with caplog.at_level(logging.ERROR):
             await _poll(hass, 11)
@@ -110,7 +110,7 @@ async def test_telegraf_failure_and_recovery_keeps_network_baseline_valid(
     unique_id = f"{HOST}_sweh00_load_average_1m"
     with patch(REQUEST, return_value=(text, CONTENT_TYPE)) as request:
         await hass.config_entries.async_setup(entry.entry_id)
-        await hass.async_block_till_done()
+        await hass.async_block_till_done(wait_background_tasks=True)
         assert _state(hass, unique_id) == "0.29"
         request.side_effect = CannotConnectError("down")
         await _poll(hass, 11)
@@ -127,7 +127,7 @@ async def test_missing_metric_is_unknown_not_zero(hass: HomeAssistant):
     entry.add_to_hass(hass)
     with patch(REQUEST, return_value=(text, CONTENT_TYPE)) as request:
         await hass.config_entries.async_setup(entry.entry_id)
-        await hass.async_block_till_done()
+        await hass.async_block_till_done(wait_background_tasks=True)
         request.return_value = (
             text.replace('system_load1{host="sweh00"} 0.29', ""),
             CONTENT_TYPE,

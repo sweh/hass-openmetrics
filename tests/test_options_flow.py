@@ -25,7 +25,7 @@ async def _setup(hass: HomeAssistant, resources, metrics):
     entry = _entry(metrics, resources)
     entry.add_to_hass(hass)
     await hass.config_entries.async_setup(entry.entry_id)
-    await hass.async_block_till_done()
+    await hass.async_block_till_done(wait_background_tasks=True)
     return entry
 
 
@@ -44,7 +44,7 @@ async def _configure(hass: HomeAssistant, entry, user_input):
     result = await hass.config_entries.options.async_configure(
         result["flow_id"], user_input
     )
-    await hass.async_block_till_done()
+    await hass.async_block_till_done(wait_background_tasks=True)
     return result
 
 
@@ -262,7 +262,7 @@ async def _refresh(hass: HomeAssistant, entry, text: str) -> None:
     coordinator = hass.data[DOMAIN][entry.entry_id]["coordinator"]
     with patch(REQUEST, return_value=(text, CONTENT_TYPE)):
         await coordinator.async_refresh()
-    await hass.async_block_till_done()
+    await hass.async_block_till_done(wait_background_tasks=True)
 
 
 def _club(hass: HomeAssistant):

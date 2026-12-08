@@ -489,7 +489,7 @@ def _state(hass: HomeAssistant, unique_id: str):
 
 async def _poll(hass: HomeAssistant, seconds: int) -> None:
     async_fire_time_changed(hass, dt_util.utcnow() + timedelta(seconds=seconds))
-    await hass.async_block_till_done()
+    await hass.async_block_till_done(wait_background_tasks=True)
 
 
 MULTI_HOST = (
@@ -509,7 +509,7 @@ async def test_fail2ban_entities(hass: HomeAssistant, fail2ban: str) -> None:
     entry.add_to_hass(hass)
     with patch(REQUEST, return_value=(fail2ban, CONTENT_TYPE)) as request:
         await hass.config_entries.async_setup(entry.entry_id)
-        await hass.async_block_till_done()
+        await hass.async_block_till_done(wait_background_tasks=True)
         # One request for the metadata and one for the initial refresh
         assert request.call_count == 2
         registry = er.async_get(hass)
@@ -589,7 +589,7 @@ async def test_fail2ban_multiple_hosts_with_identical_jail_names(
     entry.add_to_hass(hass)
     with patch(REQUEST, return_value=(MULTI_HOST, CONTENT_TYPE)):
         await hass.config_entries.async_setup(entry.entry_id)
-        await hass.async_block_till_done()
+        await hass.async_block_till_done(wait_background_tasks=True)
     registry = er.async_get(hass)
     unique_ids = {e.unique_id for e in registry.entities.values()}
     prefix = f"{URL_HOST}_"
@@ -615,7 +615,7 @@ async def test_fail2ban_jails_follow_options_and_restart(
     entry.add_to_hass(hass)
     with patch(REQUEST, return_value=(fail2ban, CONTENT_TYPE)):
         await hass.config_entries.async_setup(entry.entry_id)
-        await hass.async_block_till_done()
+        await hass.async_block_till_done(wait_background_tasks=True)
         registry = er.async_get(hass)
 
         def ids() -> dict[str, str]:
@@ -642,7 +642,7 @@ async def test_fail2ban_jails_follow_options_and_restart(
                 CONF_SCAN_INTERVAL: 10,
             },
         )
-        await hass.async_block_till_done()
+        await hass.async_block_till_done(wait_background_tasks=True)
         assert result["type"] is FlowResultType.CREATE_ENTRY
         after = ids()
         assert len(after) == 1 + len(JAILS)
@@ -650,5 +650,5 @@ async def test_fail2ban_jails_follow_options_and_restart(
 
         # Reload keeps the entity IDs
         await hass.config_entries.async_reload(entry.entry_id)
-        await hass.async_block_till_done()
+        await hass.async_block_till_done(wait_background_tasks=True)
         assert ids() == after

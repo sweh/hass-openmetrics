@@ -80,7 +80,7 @@ async def test_telegraf_entities_and_updates(hass: HomeAssistant) -> None:
         patch(REQUEST, return_value=(text, CONTENT_TYPE)) as request,
     ):
         await hass.config_entries.async_setup(entry.entry_id)
-        await hass.async_block_till_done()
+        await hass.async_block_till_done(wait_background_tasks=True)
         assert entry.state is ConfigEntryState.LOADED
         # One request for the metadata and one for the initial refresh
         assert request.call_count == 2
@@ -109,7 +109,7 @@ async def test_telegraf_entities_and_updates(hass: HomeAssistant) -> None:
         )
         request.return_value = (new_text, CONTENT_TYPE)
         async_fire_time_changed(hass, dt_util.utcnow() + timedelta(seconds=11))
-        await hass.async_block_till_done()
+        await hass.async_block_till_done(wait_background_tasks=True)
         wg = _state(hass, f"{prefix}network_receive_bytes_wg-home")
         # 500 bytes / 5 s = 100 B/s = 0.1 kB/s
         assert float(wg.state) == 0.1
@@ -118,14 +118,14 @@ async def test_telegraf_entities_and_updates(hass: HomeAssistant) -> None:
         # Temporary failure: entities become unavailable
         request.side_effect = CannotConnectError("down")
         async_fire_time_changed(hass, dt_util.utcnow() + timedelta(seconds=22))
-        await hass.async_block_till_done()
+        await hass.async_block_till_done(wait_background_tasks=True)
         assert _state(hass, f"{prefix}cpu_usage_pct").state == STATE_UNAVAILABLE
 
         # Recovery
         request.side_effect = None
         clock.now += 30
         async_fire_time_changed(hass, dt_util.utcnow() + timedelta(seconds=33))
-        await hass.async_block_till_done()
+        await hass.async_block_till_done(wait_background_tasks=True)
         assert _state(hass, f"{prefix}cpu_usage_pct").state != STATE_UNAVAILABLE
 
     device = dr.async_get(hass).async_get_device(
@@ -146,7 +146,7 @@ async def test_only_selected_and_available_metrics_create_sensors(
     entry.add_to_hass(hass)
     with patch(REQUEST, return_value=(text, CONTENT_TYPE)):
         await hass.config_entries.async_setup(entry.entry_id)
-        await hass.async_block_till_done()
+        await hass.async_block_till_done(wait_background_tasks=True)
     registry = er.async_get(hass)
     unique_ids = {e.unique_id for e in registry.entities.values()}
     assert unique_ids == {
@@ -165,7 +165,7 @@ async def test_extended_groups_create_entities_with_registry_defaults(
     entry.add_to_hass(hass)
     with patch(CLOCK, FakeClock()), patch(REQUEST, return_value=(text, CONTENT_TYPE)):
         await hass.config_entries.async_setup(entry.entry_id)
-        await hass.async_block_till_done()
+        await hass.async_block_till_done(wait_background_tasks=True)
         assert entry.state is ConfigEntryState.LOADED
         registry = er.async_get(hass)
         entries = er.async_entries_for_config_entry(registry, entry.entry_id)

@@ -140,7 +140,7 @@ class OpenMetricsConfigFlowHandler(ConfigFlow, domain=DOMAIN):
             password = data.get(CONF_PASSWORD)
             verify_ssl = data[CONF_VERIFY_SSL]
             # Create client
-            client = OpenMetricsClient(url, verify_ssl, username, password)
+            client = OpenMetricsClient(url, verify_ssl, username, password, self.hass)
             # Get metadata
             metadata = await client.get_metadata()
             # # Check if resources are available

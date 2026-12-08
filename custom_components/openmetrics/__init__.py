@@ -38,6 +38,10 @@ PLATFORMS: list[Platform] = [
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     """Set up openmetrics from a config entry."""
+    client = None
+    coordinator = None
+    forwarded = False
+    succeeded = False
     try:
         hass.data.setdefault(DOMAIN, {})
         # Extract entry data
@@ -46,7 +50,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         password = entry.data.get(CONF_PASSWORD)
         verify_ssl = entry.data[CONF_VERIFY_SSL]
         # Create an instance of the OpenMetricsClient
-        client = OpenMetricsClient(url, verify_ssl, username, password)
+        client = OpenMetricsClient(url, verify_ssl, username, password, hass)
         # Validate the OpenMetrics connection (and authentication)
         metadata = await client.get_metadata()
         # Create domain data if it does not exist
@@ -78,6 +82,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
             "host": host,
         }
         # Forward setup to used platforms
+        forwarded = True
         await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
         # Clean up old data if it exists
         await entity_manager.remove_orphaned_resources(metadata)
@@ -100,14 +105,31 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         _LOGGER.exception("Unexpected exception")
         return False
     else:
-        # Initial sensor data refresh
+        # Initial sensor data refresh (may be cancelled: not yet successful)
         await coordinator.async_refresh()
+        succeeded = True
         return True
+    finally:
+        if not succeeded:
+            # Do not leave a client or entry data behind after a failed setup
+            hass.data.get(DOMAIN, {}).pop(entry.entry_id, None)
+            if forwarded:
+                await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
+            if coordinator is not None:
+                await coordinator.async_shutdown()
+            if client is not None:
+                await client.async_close()
 
 
 async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     """Unload a config entry."""
-    return await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
+    unloaded = await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
+    if unloaded:
+        # Stop publishing and wait for a running processing job
+        data = hass.data.get(DOMAIN, {}).get(entry.entry_id)
+        if data:
+            await data["coordinator"].async_shutdown()
+    return unloaded
 
 
 async def async_migrate_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
@@ -132,7 +154,7 @@ async def async_migrate_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     verify_ssl = entry.data[CONF_VERIFY_SSL]
 
     # Get metaadata of the configured OpenMetrics provider
-    client = OpenMetricsClient(url, verify_ssl, username, password)
+    client = OpenMetricsClient(url, verify_ssl, username, password, hass)
     metadata = await client.get_metadata()
 
     # Create a copy of the entry data

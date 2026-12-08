@@ -2,6 +2,7 @@
 
 import logging
 import re
+import threading
 from dataclasses import dataclass, field
 from functools import lru_cache
 
@@ -41,26 +42,29 @@ class MetricFilter:
     metric_key: str
     resource_label: str | None = None
     label_filters: dict[str, str] | None = None
-    _name_matches: dict[str, bool] = field(
+    # Results by (pattern, metric name): the pattern is part of the key, so a
+    # changed metric_key can never see stale results. Hits are lock-free (the
+    # filters are shared by all clients), inserts are synchronized and bounded.
+    _name_matches: dict[tuple[str, str], bool] = field(
         default_factory=dict, init=False, repr=False, compare=False
     )
-    _cached_key: str | None = field(default=None, init=False, repr=False, compare=False)
+    _cache_lock: threading.Lock = field(
+        default_factory=threading.Lock, init=False, repr=False, compare=False
+    )
 
     def matches_metric(self, metric_name: str) -> bool:
         """Check if metric matches the filter criteria."""
         if self.metric_key == metric_name:
             return True
-        # metric_key is mutable, so cached results are only valid for one key
-        if self._cached_key != self.metric_key:
-            self._name_matches.clear()
-            self._cached_key = self.metric_key
-        cached = self._name_matches.get(metric_name)
+        key = self.metric_key
+        cached = self._name_matches.get((key, metric_name))
         if cached is None:
-            pattern = _compile(self.metric_key)
+            pattern = _compile(key)
             cached = pattern is not None and pattern.match(metric_name) is not None
-            if len(self._name_matches) >= MAX_CACHED_NAMES:
-                self._name_matches.clear()
-            self._name_matches[metric_name] = cached
+            with self._cache_lock:
+                if len(self._name_matches) >= MAX_CACHED_NAMES:
+                    self._name_matches.clear()
+                self._name_matches[(key, metric_name)] = cached
         return cached
 
     def matches_labels(self, sample: Sample) -> bool:

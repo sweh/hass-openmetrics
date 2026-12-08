@@ -30,7 +30,7 @@ async def _setup(hass: HomeAssistant, text: str, entry=None):
         entry.add_to_hass(hass)
     with patch(REQUEST, return_value=(text, CONTENT_TYPE)):
         await hass.config_entries.async_setup(entry.entry_id)
-        await hass.async_block_till_done()
+        await hass.async_block_till_done(wait_background_tasks=True)
     return entry
 
 
@@ -60,14 +60,14 @@ async def test_entity_ids_are_stable_across_reloads_and_restarts(hass: HomeAssis
     # Reload of the entry
     with patch(REQUEST, return_value=(_text(), CONTENT_TYPE)):
         await hass.config_entries.async_reload(entry.entry_id)
-        await hass.async_block_till_done()
+        await hass.async_block_till_done(wait_background_tasks=True)
     assert _mapping(hass) == before
     # Restart: registry is kept but the entities are set up in another order
     assert await hass.config_entries.async_unload(entry.entry_id)
-    await hass.async_block_till_done()
+    await hass.async_block_till_done(wait_background_tasks=True)
     with patch(REQUEST, return_value=(_text(reverse=True), CONTENT_TYPE)):
         await hass.config_entries.async_setup(entry.entry_id)
-        await hass.async_block_till_done()
+        await hass.async_block_till_done(wait_background_tasks=True)
     assert _mapping(hass) == before
 
 

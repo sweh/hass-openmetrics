@@ -286,4 +286,4 @@ class OpenMetricsOptionsFlowHandler(OptionsFlow):
         username = data.get(CONF_USERNAME)
         password = data.get(CONF_PASSWORD)
         verify_ssl = data[CONF_VERIFY_SSL]
-        return OpenMetricsClient(url, verify_ssl, username, password)
+        return OpenMetricsClient(url, verify_ssl, username, password, self.hass)

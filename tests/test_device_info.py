@@ -221,7 +221,7 @@ async def test_setup_with_guarded_legacy_dict_device_info(
     entry.add_to_hass(hass)
     with patch(REQUEST, return_value=(text, CONTENT_TYPE)):
         await hass.config_entries.async_setup(entry.entry_id)
-        await hass.async_block_till_done()
+        await hass.async_block_till_done(wait_background_tasks=True)
     device = dr.async_get(hass).async_get_device(
         identifiers={(DOMAIN, f"{HOST}_sweh00")}
     )
@@ -242,7 +242,7 @@ async def test_setup_with_installed_device_info(
     entry.add_to_hass(hass)
     with patch(REQUEST, return_value=(text, CONTENT_TYPE)):
         await hass.config_entries.async_setup(entry.entry_id)
-        await hass.async_block_till_done()
+        await hass.async_block_till_done(wait_background_tasks=True)
     device = dr.async_get(hass).async_get_device(
         identifiers={(DOMAIN, f"{HOST}_sweh00")}
     )

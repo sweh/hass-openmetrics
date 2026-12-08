@@ -37,7 +37,7 @@ async def _record(hass: HomeAssistant, name: str, resource: str | None) -> dict:
     entry.add_to_hass(hass)
     with patch(CLOCK, FakeClock()), patch(REQUEST, return_value=(text, CONTENT_TYPE)):
         await hass.config_entries.async_setup(entry.entry_id)
-        await hass.async_block_till_done()
+        await hass.async_block_till_done(wait_background_tasks=True)
         assert entry.state is ConfigEntryState.LOADED
         registry = er.async_get(hass)
         devices = dr.async_get(hass)
